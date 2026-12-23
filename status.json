@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-23T15:42:41Z",
+  "updated": "2026-12-23T15:44:50Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Life pass: ambient notifications, chats, idle nudges",
-      "since": "2026-12-23T15:40:17Z"
+      "state": "idle",
+      "task": "life_pass r1 written",
+      "since": "2026-12-23T15:44:50Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-23T04:49:04Z"
+      "state": "working",
+      "task": "Reviewing life_pass (round 1)",
+      "since": "2026-12-23T15:44:50Z"
     },
     "frob": {
       "state": "idle",
@@ -35,9 +35,14 @@
   },
   "waiting_on_you": [
     "add",
-    "Pick life-pass sounds"
+    "4 life-pass questions on the answers page"
   ],
   "log": [
+    {
+      "at": "2026-12-23T15:44:50Z",
+      "who": "Gurb",
+      "text": "Gurb finished life_pass r1"
+    },
     {
       "at": "2026-12-23T15:42:41Z",
       "who": "DJ",
