@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T20:55:28Z",
+  "updated": "2026-12-23T21:06:21Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Life pass A round 2 + slider + repeats",
-      "since": "2026-12-23T20:55:28Z"
+      "state": "idle",
+      "task": "Life pass A r2 submitted",
+      "since": "2026-12-23T21:06:21Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Life pass A r1: changes requested",
-      "since": "2026-12-23T20:55:28Z"
+      "state": "working",
+      "task": "Reviewing life pass A (round 2)",
+      "since": "2026-12-23T21:06:21Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:06:21Z",
+      "who": "Frob",
+      "text": "Frob submitted life pass A round 2"
+    },
     {
       "at": "2026-12-23T20:55:28Z",
       "who": "Frib",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T05:06:33Z",
       "who": "DJ",
       "text": "DJ joined the crew (sound designer)."
-    },
-    {
-      "at": "2026-12-23T05:06:33Z",
-      "who": "Pixie",
-      "text": "Pixie joined the crew (image artist)."
     }
   ],
   "progress": {
