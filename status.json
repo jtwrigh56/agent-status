@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-23T20:46:06Z",
+  "updated": "2026-12-23T20:47:39Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "a34 gate restored",
-      "since": "2026-12-23T19:23:53Z"
+      "state": "working",
+      "task": "Mark repeatable notifications",
+      "since": "2026-12-23T20:47:39Z"
     },
     "girb": {
       "state": "idle",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:47:39Z",
+      "who": "Gurb",
+      "text": "Human: separate ambience slider; repeats only where natural"
+    },
     {
       "at": "2026-12-23T20:46:06Z",
       "who": "Frob",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T04:52:07Z",
       "who": "Claude",
       "text": "Mission Control is online."
-    },
-    {
-      "at": "2026-12-23T04:49:04Z",
-      "who": "Frob",
-      "text": "Started the menus unit."
     }
   ],
   "progress": {
@@ -394,6 +394,10 @@
         },
         {
           "t": "Code review",
+          "s": "next"
+        },
+        {
+          "t": "Ambience slider and repeat rule",
           "s": "next"
         }
       ]
