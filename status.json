@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:08:00Z",
+  "updated": "2026-12-23T05:09:53Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T04:49:04Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Building the menu system: title, pause, settings",
-      "since": "2026-12-23T04:49:04Z"
-    },
-    "frib": {
       "state": "idle",
       "task": "",
-      "since": "2026-12-23T04:49:04Z"
+      "since": "2026-12-23T05:09:53Z"
+    },
+    "frib": {
+      "state": "working",
+      "task": "Reviewing the menu system",
+      "since": "2026-12-23T05:09:53Z"
     },
     "pixie": {
       "since": "2026-12-23T05:06:33Z",
@@ -43,6 +43,16 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T05:09:53Z",
+      "who": "Frib",
+      "text": "Started reviewing menus (round 1)."
+    },
+    {
+      "at": "2026-12-23T05:09:53Z",
+      "who": "Frob",
+      "text": "Finished the menu system (title, pause, settings). Pushed back on 2 spec points."
+    },
     {
       "at": "2026-12-23T05:08:00Z",
       "who": "Claude",
