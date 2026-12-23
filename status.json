@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:04:36Z",
+  "updated": "2026-12-23T05:06:33Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -21,10 +21,20 @@
       "state": "idle",
       "task": "",
       "since": "2026-12-23T04:49:04Z"
+    },
+    "glorb": {
+      "since": "2026-12-23T05:06:33Z",
+      "state": "idle",
+      "task": ""
+    },
+    "zorb": {
+      "since": "2026-12-23T05:06:33Z",
+      "state": "idle",
+      "task": ""
     }
   },
   "waiting_on_you": [
-    "Pick title art, splash, glitch overlay, post background and stickers (images coming)",
+    "Pick title art, splash, glitch overlays, post backgrounds and stickers (contact sheet sent)",
     "Feedback on the menu plan (design doc, Dec 22)",
     "Rammiel's base + demonic portraits",
     "Six intro videos",
@@ -33,6 +43,16 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T05:06:33Z",
+      "who": "Zorb",
+      "text": "Zorb joined the crew (sound designer)."
+    },
+    {
+      "at": "2026-12-23T05:06:33Z",
+      "who": "Glorb",
+      "text": "Glorb joined the crew (image artist)."
+    },
     {
       "at": "2026-12-23T05:04:36Z",
       "who": "Claude",
