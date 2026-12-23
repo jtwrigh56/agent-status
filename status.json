@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T04:52:07Z",
+  "updated": "2026-12-23T05:00:06Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -24,7 +24,7 @@
     }
   },
   "waiting_on_you": [
-    "Pick the next Gemini images (wallpaper, title art, splash, glitch overlays)",
+    "Pick title art, splash, glitch overlay, post background and stickers (images coming)",
     "Feedback on the menu plan (design doc, Dec 22)",
     "Rammiel's base + demonic portraits",
     "Six intro videos",
@@ -33,6 +33,11 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T05:00:06Z",
+      "who": "Claude",
+      "text": "Generating 15 images (title, splash, glitch, post backgrounds, stickers)."
+    },
     {
       "at": "2026-12-23T04:52:07Z",
       "who": "Claude",
