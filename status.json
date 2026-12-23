@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T16:25:50Z",
+  "updated": "2026-12-23T16:34:33Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -34,10 +34,19 @@
     }
   },
   "waiting_on_you": [
-    "remove",
-    "Pick life-pass sounds"
+    "5 life-pass questions on the answers page",
+    "Rammiel's portraits",
+    "The 6 intro videos",
+    "Fiona's refusal branch",
+    "Two Mac checks",
+    "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T16:34:33Z",
+      "who": "Frib",
+      "text": "Mission Control: new office view"
+    },
     {
       "at": "2026-12-23T16:25:50Z",
       "who": "Frob",
