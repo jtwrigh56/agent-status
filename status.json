@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T20:15:22Z",
+  "updated": "2026-12-23T20:31:20Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:31:20Z",
+      "who": null,
+      "text": "Mission Control: readability fixes"
+    },
     {
       "at": "2026-12-23T20:15:22Z",
       "who": "Frib",
@@ -238,7 +243,7 @@
     }
   ],
   "progress": {
-    "computed": "2026-12-23T20:15:22Z",
+    "computed": "2026-12-23T20:31:20Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -259,7 +264,71 @@
         "blocking": 32
       }
     },
-    "chapters": [],
+    "chapters": [
+      {
+        "n": 1,
+        "name": "intro",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 2,
+        "name": "lucky night",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 3,
+        "name": "giving back",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 4,
+        "name": "hidden gems",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 5,
+        "name": "haunted hotel",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 6,
+        "name": "stage three",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 7,
+        "name": "perfect shot",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 8,
+        "name": "the leak",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 9,
+        "name": "endgame",
+        "written": true,
+        "approved": true,
+        "playable": true
+      }
+    ],
     "approved_units": 50,
     "recent": [
       {
