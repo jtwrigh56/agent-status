@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-23T20:47:39Z",
+  "updated": "2026-12-23T20:48:20Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Mark repeatable notifications",
-      "since": "2026-12-23T20:47:39Z"
+      "state": "idle",
+      "task": "Repeatable notifications marked",
+      "since": "2026-12-23T20:48:20Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "life_pass answers approved",
-      "since": "2026-12-23T19:23:33Z"
+      "state": "working",
+      "task": "Reviewing notification repeats",
+      "since": "2026-12-23T20:48:20Z"
     },
     "frob": {
       "state": "idle",
