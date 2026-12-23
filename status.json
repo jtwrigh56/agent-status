@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:50:17Z",
+  "updated": "2026-12-23T19:53:15Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -395,6 +395,10 @@
         {
           "t": "Six intro videos",
           "s": "waiting"
+        },
+        {
+          "t": "Title layout and splash on all apps",
+          "s": "next"
         }
       ]
     },
