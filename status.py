@@ -8,7 +8,8 @@
   status.py push [file]                       # upload status.json (or another file) to GitHub via Composio
   status.py spend <service> <calls> [--usd X] [--seconds S]   # add paid generation calls (gemini|elevenlabs)
   status.py goal "<goal>" "<item>" <done|doing|next|waiting>  # set one roadmap item (adds it if new)
-  status.py progress [repo]                   # recompute review stats + chapters from the game repo
+  status.py progress                          # recompute review stats (+ chapters) from the mission's repo
+  status.py mission "<name>" <repo-path> [--kind K] [--chapters]   # start a new mission; archives the current one
 
 Agents: gurb, girb, frob, frib, pixie, dj.
 """
@@ -114,7 +115,7 @@ def git_log(repo):
     return [l.split("\t", 1) for l in r.stdout.splitlines() if "\t" in l]
 
 
-def progress(repo):
+def progress(repo, chapters=True):
     units = {}
     for f in glob.glob(os.path.join(repo, "docs", "reviews", "*.md")):
         m = re.match(r"(code|story)-(.+)-r(\d+)\.md$", os.path.basename(f))
@@ -145,7 +146,7 @@ def progress(repo):
         if k == "story" and m and not m.group(2).startswith(("comments", "dm")):
             names.setdefault(m.group(1), m.group(2).replace("_", " "))
     scripts = os.path.join(repo, "docs", "story", "scripts")
-    for n in range(1, 10):
+    for n in (range(1, 10) if chapters else []):
         c = f"{n:02d}"
         written = bool(glob.glob(os.path.join(scripts, f"ch{c}_*.json")))
         s_ok = any(re.match(rf"story: ch{c}_\S+ approved", s) for _, s in approved)
@@ -207,7 +208,27 @@ def main(argv):
         else:
             g["items"].append({"t": item, "s": st})
     elif cmd == "progress":
-        d["progress"] = progress(args[0] if args else REPO)
+        m = d.get("mission") or {}
+        repo = os.path.normpath(os.path.join(HERE, m["repo"])) if m.get("repo") else REPO
+        d["progress"] = progress(args[0] if args else repo, m.get("chapters", False))
+    elif cmd == "mission":
+        kind, chapters = opt(args, "--kind"), "--chapters" in args
+        args = [a for a in args if a != "--chapters"]
+        old = d.get("mission")
+        if old:
+            p = d.get("progress") or {}
+            st = p.get("stats") or {}
+            d.setdefault("past_missions", []).insert(0, {
+                "name": old["name"], "kind": old.get("kind"), "started": old.get("started"),
+                "ended": now()[:10], "approved_units": p.get("approved_units", 0),
+                "blocking": sum(x.get("blocking", 0) for x in st.values()),
+                "usd": round(sum(x.get("usd", 0) for x in (d.get("spend") or {}).values()), 2)})
+            add_log(d, f"Mission complete: {old['name']}")
+        d["mission"] = {"name": args[0], "repo": os.path.relpath(os.path.abspath(args[1]), HERE),
+                        "kind": kind, "started": now()[:10], "chapters": chapters}
+        for k in ("progress", "roadmap", "spend"):
+            d.pop(k, None)
+        add_log(d, f"New mission: {args[0]}")
     elif cmd == "push":
         return push(args[0] if args else "status.json")
     else:
