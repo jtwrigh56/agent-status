@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:59:21Z",
+  "updated": "2026-12-23T16:25:50Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T15:50:56Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Icon batch 2 (svg_icons_2)",
-      "since": "2026-12-23T15:58:50Z"
+      "state": "idle",
+      "task": "svg_icons_2 submitted",
+      "since": "2026-12-23T16:25:50Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Menus approved",
-      "since": "2026-12-23T15:58:50Z"
+      "state": "working",
+      "task": "Reviewing icon batch 2 (round 1)",
+      "since": "2026-12-23T16:25:50Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -38,6 +38,11 @@
     "Pick life-pass sounds"
   ],
   "log": [
+    {
+      "at": "2026-12-23T16:25:50Z",
+      "who": "Frob",
+      "text": "Frob submitted icon batch 2"
+    },
     {
       "at": "2026-12-23T15:59:21Z",
       "who": "DJ",
