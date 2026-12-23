@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-23T15:37:34Z",
+  "updated": "2026-12-23T15:40:17Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-23T04:49:04Z"
+      "state": "working",
+      "task": "Life pass: ambient notifications, chats, idle nudges",
+      "since": "2026-12-23T15:40:17Z"
     },
     "girb": {
       "state": "idle",
@@ -28,9 +28,9 @@
       "task": "Picks made; images queued for Frob"
     },
     "dj": {
-      "since": "2026-12-23T05:06:33Z",
-      "state": "idle",
-      "task": ""
+      "since": "2026-12-23T15:40:17Z",
+      "state": "working",
+      "task": "Life pass: ambience loops + UI taps"
     }
   },
   "waiting_on_you": [
@@ -38,6 +38,11 @@
     "image picks"
   ],
   "log": [
+    {
+      "at": "2026-12-23T15:40:17Z",
+      "who": "Gurb",
+      "text": "Life pass started"
+    },
     {
       "at": "2026-12-23T15:37:34Z",
       "who": "Pixie",
