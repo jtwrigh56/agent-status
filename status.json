@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T14:26:42Z",
+  "updated": "2026-12-23T14:28:08Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-23T09:04:08Z"
     },
     "pixie": {
-      "since": "2026-12-23T14:26:42Z",
-      "state": "idle",
-      "task": "Picks made: title 2, splash 2, glitch 2, post bg 2, stickers 1"
+      "since": "2026-12-23T14:28:08Z",
+      "state": "working",
+      "task": "Feed posts + haunted wallpaper (test images)"
     },
     "dj": {
       "since": "2026-12-23T05:06:33Z",
@@ -38,6 +38,11 @@
     "image picks"
   ],
   "log": [
+    {
+      "at": "2026-12-23T14:28:08Z",
+      "who": "Pixie",
+      "text": "Pixie started feed posts and haunted art"
+    },
     {
       "at": "2026-12-23T14:26:42Z",
       "who": "Pixie",
