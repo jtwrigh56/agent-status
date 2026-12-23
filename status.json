@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:06:21Z",
+  "updated": "2026-12-23T21:13:10Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Life pass A r2 submitted",
-      "since": "2026-12-23T21:06:21Z"
+      "state": "working",
+      "task": "Life pass part B: chats, texts, feed, counts",
+      "since": "2026-12-23T21:13:10Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing life pass A (round 2)",
-      "since": "2026-12-23T21:06:21Z"
+      "state": "idle",
+      "task": "Life pass A approved",
+      "since": "2026-12-23T21:13:10Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:13:10Z",
+      "who": "Frib",
+      "text": "Frib: life_pass_a r2 APPROVED (committed)"
+    },
     {
       "at": "2026-12-23T21:06:21Z",
       "who": "Frob",
@@ -235,15 +240,10 @@
       "at": "2026-12-23T05:08:00Z",
       "who": "Claude",
       "text": "Pixie (images) and DJ (sound) joined the crew."
-    },
-    {
-      "at": "2026-12-23T05:06:33Z",
-      "who": "DJ",
-      "text": "DJ joined the crew (sound designer)."
     }
   ],
   "progress": {
-    "computed": "2026-12-23T20:49:07Z",
+    "computed": "2026-12-23T21:13:10Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -257,11 +257,11 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 31,
-        "approved": 31,
+        "units": 32,
+        "approved": 32,
         "first_time": 16,
-        "rounds": 48,
-        "blocking": 32
+        "rounds": 50,
+        "blocking": 34
       }
     },
     "chapters": [
@@ -329,8 +329,12 @@
         "playable": true
       }
     ],
-    "approved_units": 51,
+    "approved_units": 52,
     "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "feat: life_pass_a approved"
+      },
       {
         "date": "2026-12-23",
         "text": "story: life_pass_repeats approved"
@@ -350,10 +354,6 @@
       {
         "date": "2026-12-23",
         "text": "story: life_pass_answers approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: menus approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -398,7 +398,7 @@
         },
         {
           "t": "Ambience slider and repeat rule",
-          "s": "doing"
+          "s": "done"
         }
       ]
     },
