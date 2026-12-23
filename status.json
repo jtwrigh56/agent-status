@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:53:10Z",
+  "updated": "2026-12-23T21:59:09Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,9 +13,9 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Life pass done; next: Fiona's cast avatar",
-      "since": "2026-12-23T21:53:10Z"
+      "state": "working",
+      "task": "Fiona's cast avatar",
+      "since": "2026-12-23T21:59:09Z"
     },
     "frib": {
       "state": "idle",
@@ -23,9 +23,9 @@
       "since": "2026-12-23T21:53:10Z"
     },
     "pixie": {
-      "since": "2026-12-23T21:51:26Z",
+      "since": "2026-12-23T21:59:09Z",
       "state": "idle",
-      "task": "Fiona's cast done; waiting on pick"
+      "task": "Fiona's cast picked (v1)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,7 +34,6 @@
     }
   },
   "waiting_on_you": [
-    "Pick Fiona's cast picture",
     "Rammiel's portraits",
     "The 6 intro videos",
     "Fiona's refusal branch",
@@ -42,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:59:09Z",
+      "who": "Frob",
+      "text": "Human picked Fiona's cast v1"
+    },
     {
       "at": "2026-12-23T21:53:10Z",
       "who": "Frib",
@@ -236,11 +240,6 @@
       "at": "2026-12-23T14:26:42Z",
       "who": "Pixie",
       "text": "Human picked the images"
-    },
-    {
-      "at": "2026-12-23T09:04:08Z",
-      "who": "Frob",
-      "text": "Menus round 2 done: tests can't see your settings file."
     }
   ],
   "progress": {
