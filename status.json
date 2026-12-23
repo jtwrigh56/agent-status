@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-23T20:48:20Z",
+  "updated": "2026-12-23T20:49:07Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Repeatable notifications marked",
-      "since": "2026-12-23T20:48:20Z"
+      "state": "working",
+      "task": "Delivery notices: chain + wording",
+      "since": "2026-12-23T20:49:07Z"
     },
     "girb": {
-      "state": "working",
-      "task": "Reviewing notification repeats",
-      "since": "2026-12-23T20:48:20Z"
+      "state": "idle",
+      "task": "Repeats approved",
+      "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
       "state": "idle",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:49:07Z",
+      "who": "Girb",
+      "text": "Girb: life_pass_repeats APPROVED (committed)"
+    },
     {
       "at": "2026-12-23T20:47:39Z",
       "who": "Gurb",
@@ -235,23 +240,18 @@
       "at": "2026-12-23T05:00:06Z",
       "who": "Claude",
       "text": "Generating 15 images (title, splash, glitch, post backgrounds, stickers)."
-    },
-    {
-      "at": "2026-12-23T04:52:07Z",
-      "who": "Claude",
-      "text": "Mission Control is online."
     }
   ],
   "progress": {
-    "computed": "2026-12-23T20:31:20Z",
+    "computed": "2026-12-23T20:49:07Z",
     "stats": {
       "story": {
         "maker": "Gurb",
         "reviewer": "Girb",
-        "units": 19,
-        "approved": 19,
-        "first_time": 6,
-        "rounds": 39,
+        "units": 20,
+        "approved": 20,
+        "first_time": 7,
+        "rounds": 40,
         "blocking": 36
       },
       "code": {
@@ -329,8 +329,12 @@
         "playable": true
       }
     ],
-    "approved_units": 50,
+    "approved_units": 51,
     "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "story: life_pass_repeats approved"
+      },
       {
         "date": "2026-12-23",
         "text": "feat: images_2 approved"
@@ -350,10 +354,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: menus approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "story: life_pass approved"
       }
     ],
     "first_date": "2026-11-06"
