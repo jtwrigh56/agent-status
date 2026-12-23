@@ -1,0 +1,47 @@
+{
+  "updated": "2026-12-23T04:49:04Z",
+  "coordinator": "online",
+  "agents": {
+    "gurb": {
+      "state": "idle",
+      "task": "",
+      "since": "2026-12-23T04:49:04Z"
+    },
+    "girb": {
+      "state": "idle",
+      "task": "",
+      "since": "2026-12-23T04:49:04Z"
+    },
+    "frob": {
+      "state": "working",
+      "task": "Building the menu system: title, pause, settings",
+      "since": "2026-12-23T04:49:04Z"
+    },
+    "frib": {
+      "state": "idle",
+      "task": "",
+      "since": "2026-12-23T04:49:04Z"
+    }
+  },
+  "waiting_on_you": [
+    "Pick the next Gemini images (wallpaper, title art, splash, glitch overlays)",
+    "Feedback on the menu plan (design doc, Dec 22)",
+    "Rammiel's base + demonic portraits",
+    "Six intro videos",
+    "Design Fiona's refusal branch",
+    "Two Mac checks: Cmd+Q save, intro-recorder blur",
+    "Playtest notes in docs/playtest/"
+  ],
+  "log": [
+    {
+      "at": "2026-12-23T04:49:04Z",
+      "who": "Frob",
+      "text": "Started the menus unit."
+    },
+    {
+      "at": "2026-12-23T04:49:04Z",
+      "who": "Frib",
+      "text": "Approved sound_pack (round 1). Sound effects are in."
+    }
+  ]
+}
