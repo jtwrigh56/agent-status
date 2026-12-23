@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:26:24Z",
+  "updated": "2026-12-23T19:48:59Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T19:23:33Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Images: wallpaper, title, splash, overlays, stickers",
-      "since": "2026-12-23T19:26:24Z"
+      "state": "idle",
+      "task": "Images submitted",
+      "since": "2026-12-23T19:48:59Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Icon batch 2 approved",
-      "since": "2026-12-23T19:26:24Z"
+      "state": "working",
+      "task": "Reviewing images (round 1)",
+      "since": "2026-12-23T19:48:59Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T19:48:59Z",
+      "who": "Frob",
+      "text": "Frob submitted images"
+    },
     {
       "at": "2026-12-23T19:26:24Z",
       "who": "Frib",
