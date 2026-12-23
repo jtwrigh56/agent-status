@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T16:34:33Z",
+  "updated": "2026-12-23T16:37:14Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T15:50:56Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "svg_icons_2 submitted",
-      "since": "2026-12-23T16:25:50Z"
+      "state": "working",
+      "task": "Icon batch 2, round 2 fixes",
+      "since": "2026-12-23T16:37:14Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing icon batch 2 (round 1)",
-      "since": "2026-12-23T16:25:50Z"
+      "state": "idle",
+      "task": "Icons r1: changes requested",
+      "since": "2026-12-23T16:37:14Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -42,6 +42,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T16:37:14Z",
+      "who": "Frib",
+      "text": "Frib: svg_icons_2 r1 CHANGES REQUESTED (retry arrow)"
+    },
     {
       "at": "2026-12-23T16:34:33Z",
       "who": "Frib",
