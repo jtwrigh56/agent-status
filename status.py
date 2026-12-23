@@ -6,10 +6,13 @@
   status.py waiting "<item>" "<item>" ...      # replaces the Waiting-on-you list
   status.py coordinator <online|paused>
   status.py push [file]                       # upload status.json (or another file) to GitHub via Composio
+  status.py spend <service> <calls> [--usd X] [--seconds S]   # add paid generation calls (gemini|elevenlabs)
+  status.py goal "<goal>" "<item>" <done|doing|next|waiting>  # set one roadmap item (adds it if new)
+  status.py progress [repo]                   # recompute review stats + chapters from the game repo
 
 Agents: gurb, girb, frob, frib, pixie, dj.
 """
-import json, os, subprocess, sys, base64
+import json, os, re, glob, subprocess, sys, base64
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +22,8 @@ COMPOSIO = os.environ.get("COMPOSIO", os.path.expanduser("~/.local/bin/composio"
 AGENTS = {"gurb": "Gurb", "girb": "Girb", "frob": "Frob", "frib": "Frib", "pixie": "Pixie", "dj": "DJ"}
 STATES = {"working", "idle", "paused", "blocked"}
 LOG_KEEP = 40
+REPO = os.path.join(os.path.dirname(HERE), "my-game")
+GOAL_STATES = {"done", "doing", "next", "waiting"}
 
 
 def now():
@@ -93,6 +98,64 @@ def push(path="status.json"):
     return 0 if res.get("successful") else 1
 
 
+def blocking_count(text):
+    m = re.search(r"(?ms)^## Blocking[^\n]*\n(.*?)(?=^## |\Z)", text)
+    if not m:
+        return 0
+    body = m.group(1)
+    if re.search(r"(?i)^\s*(none|no blocking)", body.strip()):
+        return 0
+    items = re.findall(r"(?m)^(?:\d+\.|###|- \*\*|\*\*\d)", body)
+    return len(items) or (1 if body.strip() else 0)
+
+
+def git_log(repo):
+    r = subprocess.run(["git", "-C", repo, "log", "--format=%ad\t%s", "--date=short"], capture_output=True, text=True)
+    return [l.split("\t", 1) for l in r.stdout.splitlines() if "\t" in l]
+
+
+def progress(repo):
+    units = {}
+    for f in glob.glob(os.path.join(repo, "docs", "reviews", "*.md")):
+        m = re.match(r"(code|story)-(.+)-r(\d+)\.md$", os.path.basename(f))
+        if not m:
+            continue
+        kind, unit, rnd = m.group(1), m.group(2), int(m.group(3))
+        text = open(f, encoding="utf-8", errors="replace").read()
+        v = re.search(r"(?mi)^\**verdict:?\**\s*\**\s*([A-Z][A-Z ]+)", text)
+        verdict = (v.group(1).strip() if v else "").upper()
+        u = units.setdefault((kind, unit), {"rounds": 0, "final": "", "blocking": 0})
+        u["blocking"] += blocking_count(text)
+        if rnd >= u["rounds"]:
+            u["rounds"], u["final"] = rnd, verdict
+    stats = {}
+    for kind, maker, reviewer in (("story", "Gurb", "Girb"), ("code", "Frob", "Frib")):
+        us = [u for (k, _), u in units.items() if k == kind]
+        appr = [u for u in us if u["final"].startswith("APPROVED")]
+        stats[kind] = {"maker": maker, "reviewer": reviewer, "units": len(us), "approved": len(appr),
+                       "first_time": sum(1 for u in appr if u["rounds"] == 1),
+                       "rounds": sum(u["rounds"] for u in us),
+                       "blocking": sum(u["blocking"] for u in us)}
+    log = git_log(repo)
+    approved = [(d, s) for d, s in log if re.match(r"(story|feat): \S+ approved", s)]
+    chapters = []
+    names = {}
+    for (k, unit) in units:
+        m = re.match(r"ch(\d\d)_(.+)", unit)
+        if k == "story" and m and not m.group(2).startswith(("comments", "dm")):
+            names.setdefault(m.group(1), m.group(2).replace("_", " "))
+    scripts = os.path.join(repo, "docs", "story", "scripts")
+    for n in range(1, 10):
+        c = f"{n:02d}"
+        written = bool(glob.glob(os.path.join(scripts, f"ch{c}_*.json")))
+        s_ok = any(re.match(rf"story: ch{c}_\S+ approved", s) for _, s in approved)
+        p_ok = any(re.match(rf"feat: ch{c}_\S+ approved", s) for _, s in approved)
+        chapters.append({"n": n, "name": names.get(c, ""), "written": written, "approved": s_ok, "playable": p_ok})
+    return {"computed": now(), "stats": stats, "chapters": chapters, "approved_units": len(approved),
+            "recent": [{"date": d, "text": s} for d, s in approved[:6]],
+            "first_date": approved[-1][0] if approved else None}
+
+
 def main(argv):
     if not argv:
         print(__doc__)
@@ -121,6 +184,30 @@ def main(argv):
         d["waiting_on_you"] = list(args)
     elif cmd == "coordinator":
         d["coordinator"] = args[0]
+    elif cmd == "spend":
+        usd, secs = opt(args, "--usd"), opt(args, "--seconds")
+        sp = d.setdefault("spend", {}).setdefault(args[0], {"calls": 0})
+        sp["calls"] = sp.get("calls", 0) + int(args[1])
+        if usd:
+            sp["usd"] = round(sp.get("usd", 0) + float(usd), 2)
+        if secs:
+            sp["seconds"] = round(sp.get("seconds", 0) + float(secs), 1)
+    elif cmd == "goal":
+        goal, item, st = args[0], args[1], args[2]
+        if st not in GOAL_STATES:
+            sys.exit(f"state must be one of {sorted(GOAL_STATES)}")
+        goals = d.setdefault("roadmap", [])
+        g = next((x for x in goals if x["name"] == goal), None)
+        if not g:
+            g = {"name": goal, "items": []}
+            goals.append(g)
+        it = next((x for x in g["items"] if x["t"] == item), None)
+        if it:
+            it["s"] = st
+        else:
+            g["items"].append({"t": item, "s": st})
+    elif cmd == "progress":
+        d["progress"] = progress(args[0] if args else REPO)
     elif cmd == "push":
         return push(args[0] if args else "status.json")
     else:
