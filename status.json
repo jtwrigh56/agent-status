@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:13:10Z",
+  "updated": "2026-12-23T21:29:24Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Life pass part B: chats, texts, feed, counts",
-      "since": "2026-12-23T21:13:10Z"
+      "state": "idle",
+      "task": "Life pass B submitted",
+      "since": "2026-12-23T21:29:24Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Life pass A approved",
-      "since": "2026-12-23T21:13:10Z"
+      "state": "working",
+      "task": "Reviewing life pass B (round 1)",
+      "since": "2026-12-23T21:29:24Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:29:24Z",
+      "who": "Frob",
+      "text": "Frob submitted life pass part B"
+    },
     {
       "at": "2026-12-23T21:13:10Z",
       "who": "Frib",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T05:09:53Z",
       "who": "Frob",
       "text": "Finished the menu system (title, pause, settings). Pushed back on 2 spec points."
-    },
-    {
-      "at": "2026-12-23T05:08:00Z",
-      "who": "Claude",
-      "text": "Pixie (images) and DJ (sound) joined the crew."
     }
   ],
   "progress": {
@@ -390,11 +390,11 @@
         },
         {
           "t": "Build the system",
-          "s": "doing"
+          "s": "done"
         },
         {
           "t": "Code review",
-          "s": "next"
+          "s": "doing"
         },
         {
           "t": "Ambience slider and repeat rule",
