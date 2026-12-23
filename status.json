@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:59:09Z",
+  "updated": "2026-12-23T22:06:36Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Fiona's cast avatar",
-      "since": "2026-12-23T21:59:09Z"
+      "state": "idle",
+      "task": "Fiona's cast submitted",
+      "since": "2026-12-23T22:06:36Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Life pass B approved",
-      "since": "2026-12-23T21:53:10Z"
+      "state": "working",
+      "task": "Reviewing Fiona's cast avatar",
+      "since": "2026-12-23T22:06:36Z"
     },
     "pixie": {
       "since": "2026-12-23T21:59:09Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T22:06:36Z",
+      "who": "Frob",
+      "text": "Frob submitted Fiona's cast avatar"
+    },
     {
       "at": "2026-12-23T21:59:09Z",
       "who": "Frob",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T14:28:08Z",
       "who": "Pixie",
       "text": "Pixie started feed posts and haunted art"
-    },
-    {
-      "at": "2026-12-23T14:26:42Z",
-      "who": "Pixie",
-      "text": "Human picked the images"
     }
   ],
   "progress": {
