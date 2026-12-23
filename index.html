@@ -25,6 +25,8 @@
     --girb: #2ee6d6;
     --frob: #b18cff;
     --frib: #ff5a5a;
+    --glorb: #ff6bd6;
+    --zorb: #ffd84d;
     --metal: #c9d3ea;
     --metal-dk: #8a96b5;
     --metal-xdk: #4b5675;
@@ -77,7 +79,7 @@
   .bot[data-state="working"] { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 22%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent); }
   .bot[data-state="working"]::before { opacity: 1; }
   .bot[data-state="blocked"] { border-color: color-mix(in srgb, var(--blocked) 60%, transparent); }
-  .bot.gurb { --c: var(--gurb); } .bot.girb { --c: var(--girb); } .bot.frob { --c: var(--frob); } .bot.frib { --c: var(--frib); }
+  .bot.gurb { --c: var(--gurb); } .bot.girb { --c: var(--girb); } .bot.frob { --c: var(--frob); } .bot.frib { --c: var(--frib); } .bot.glorb { --c: var(--glorb); } .bot.zorb { --c: var(--zorb); }
 
   .top { display: flex; justify-content: space-between; align-items: center; position: relative; }
   .name { font-family: Orbitron, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .12em; color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
@@ -143,6 +145,17 @@
   .bot[data-state="working"] .frib-beam { opacity: 1; animation: beam 1.8s ease-in-out infinite alternate; }
   .bot[data-state="working"] .frib-check { animation: tick 1.8s ease-in-out infinite; }
 
+  /* Glorb: painting brush + shifting palette */
+  .bot[data-state="working"] .glorb-arm { animation: paint .6s ease-in-out infinite alternate; transform-origin: 20% 90%; transform-box: fill-box; }
+  .bot[data-state="working"] .glorb-canvas circle { animation: blink 1.4s infinite; }
+  .bot[data-state="working"] .glorb-canvas circle:nth-child(2) { animation-delay: .4s; } .bot[data-state="working"] .glorb-canvas circle:nth-child(3) { animation-delay: .8s; }
+  /* Zorb: pulsing sound waves + head nod */
+  .zorb-wave { opacity: .15; }
+  .bot[data-state="working"] .zorb-wave { animation: wave 1s ease-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+  .bot[data-state="working"] .zorb-wave:nth-of-type(2) { animation-delay: .33s; } .bot[data-state="working"] .zorb-wave:nth-of-type(3) { animation-delay: .66s; }
+  .bot[data-state="working"] .zorb-head { animation: nod .5s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  .bot[data-state="working"] .zorb-eq rect { animation: eq .4s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  .bot[data-state="working"] .zorb-eq rect:nth-child(2) { animation-delay: .15s; } .bot[data-state="working"] .zorb-eq rect:nth-child(3) { animation-delay: .3s; } .bot[data-state="working"] .zorb-eq rect:nth-child(4) { animation-delay: .1s; }
   .zzz { display: none; font-family: Orbitron, sans-serif; fill: var(--dim); font-size: 16px; font-weight: 700; }
   .bot[data-state="idle"] .zzz { display: inline; }
   .zzz text { animation: zzz 3s ease-in-out infinite; opacity: 0; }
@@ -163,6 +176,10 @@
   @keyframes hammer { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
   @keyframes beam { from { transform: translateY(0); } to { transform: translateY(62px); } }
   @keyframes tick { 0%, 60% { opacity: .15; } 70%, 100% { opacity: 1; } }
+  @keyframes paint { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+  @keyframes wave { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.25); } }
+  @keyframes nod { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(1px); } }
+  @keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
   @keyframes zzz { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px); } }
   @keyframes charge { from { width: 0; } to { width: 22px; } }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
@@ -328,12 +345,80 @@
   </svg>
 </template>
 
+<template id="art-glorb">
+  <svg viewBox="0 0 190 210" aria-hidden="true">
+    <g class="body-bob">
+      <path d="M58 34 C 70 6, 124 6, 134 30 C 118 24, 76 24, 58 34 Z" fill="var(--glorb)"/>
+      <circle class="antenna-light glow" cx="98" cy="10" r="5"/>
+      <rect x="58" y="28" width="76" height="66" rx="30" fill="var(--metal)"/>
+      <rect x="58" y="28" width="76" height="66" rx="30" fill="url(#glorbShade)"/>
+      <rect x="68" y="46" width="56" height="28" rx="14" fill="#1b1030"/>
+      <g class="eye-open glow"><path d="M78 62 a7 7 0 0 1 14 0 z" fill="var(--glorb)"/><path d="M100 62 a7 7 0 0 1 14 0 z" fill="var(--glorb)"/></g>
+      <g class="eye-closed"><path d="M77 60 q8 5 16 0 M99 60 q8 5 16 0" stroke="var(--glorb)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <path d="M88 84 q8 5 16 0" stroke="var(--metal-xdk)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="66" y="100" width="60" height="62" rx="16" fill="var(--metal-dk)"/>
+      <g class="glorb-canvas">
+        <ellipse cx="44" cy="140" rx="30" ry="22" fill="#f3e9d8"/>
+        <circle cx="34" cy="132" r="5" fill="var(--glorb)"/><circle cx="48" cy="128" r="5" fill="var(--zorb)"/><circle cx="56" cy="142" r="5" fill="var(--girb)"/>
+        <circle cx="38" cy="148" r="5" fill="#fff" stroke="#c9bfae"/>
+      </g>
+      <path d="M68 120 C 58 126, 60 136, 66 142" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g class="glorb-arm">
+        <path d="M124 122 C 140 116, 146 104, 146 92" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M146 92 L 156 60" stroke="#a9784a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M156 60 l 4 -14 l -9 12 z" fill="var(--glorb)"/>
+      </g>
+      <rect x="74" y="160" width="16" height="26" rx="6" fill="var(--metal-xdk)"/><rect x="102" y="160" width="16" height="26" rx="6" fill="var(--metal-xdk)"/>
+      <rect x="68" y="183" width="26" height="10" rx="5" fill="var(--glorb)"/><rect x="98" y="183" width="26" height="10" rx="5" fill="var(--glorb)"/>
+    </g>
+    <defs><radialGradient id="glorbShade" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>
+    <g class="zzz"><text x="138" y="30">z</text><text x="148" y="20">z</text><text x="158" y="10">Z</text></g>
+    <g class="charge"><rect x="140" y="6" width="28" height="14" rx="3" fill="none" stroke="var(--paused)" stroke-width="2"/><rect x="168" y="10" width="3" height="6" fill="var(--paused)"/><rect class="lvl" x="143" y="9" width="0" height="8"/></g>
+    <g class="alert"><circle cx="160" cy="18" r="13" fill="var(--blocked)"/><text x="160" y="25" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="19" fill="#fff">!</text></g>
+  </svg>
+</template>
+
+<template id="art-zorb">
+  <svg viewBox="0 0 190 210" aria-hidden="true">
+    <g class="body-bob">
+      <g class="zorb-head">
+        <line x1="95" y1="22" x2="95" y2="8" stroke="var(--metal-dk)" stroke-width="3"/>
+        <circle class="antenna-light glow" cx="95" cy="6" r="5"/>
+        <rect x="62" y="22" width="66" height="66" rx="22" fill="var(--metal)"/>
+        <rect x="62" y="22" width="66" height="66" rx="22" fill="url(#zorbShade)"/>
+        <path d="M56 58 C 56 18, 134 18, 134 58" stroke="#2a2f45" stroke-width="7" fill="none"/>
+        <rect x="46" y="46" width="16" height="30" rx="7" fill="var(--zorb)"/><rect x="128" y="46" width="16" height="30" rx="7" fill="var(--zorb)"/>
+        <rect x="72" y="40" width="46" height="24" rx="12" fill="#1d1a0b"/>
+        <g class="eye-open glow"><circle cx="85" cy="52" r="6" fill="var(--zorb)"/><circle cx="105" cy="52" r="6" fill="var(--zorb)"/></g>
+        <g class="eye-closed"><path d="M79 53 h12 M99 53 h12" stroke="var(--zorb)" stroke-width="3" stroke-linecap="round"/></g>
+        <path d="M86 76 h18" stroke="var(--metal-xdk)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <rect x="64" y="96" width="62" height="66" rx="14" fill="var(--metal-dk)"/>
+      <circle cx="95" cy="122" r="18" fill="#1d1a0b"/><circle cx="95" cy="122" r="7" fill="var(--zorb)" opacity=".8"/>
+      <g class="zorb-eq"><rect x="80" y="146" width="5" height="10" fill="var(--zorb)"/><rect x="88" y="142" width="5" height="14" fill="var(--zorb)"/><rect x="96" y="144" width="5" height="12" fill="var(--zorb)"/><rect x="104" y="140" width="5" height="16" fill="var(--zorb)"/></g>
+      <path class="zorb-wave" d="M136 104 q 10 18 0 36" stroke="var(--zorb)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="zorb-wave" d="M146 96 q 16 26 0 52" stroke="var(--zorb)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="zorb-wave" d="M156 88 q 22 34 0 68" stroke="var(--zorb)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M66 112 C 50 118, 50 134, 58 146" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M124 112 C 132 118, 132 132, 128 142" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="74" y="160" width="16" height="26" rx="6" fill="var(--metal-xdk)"/><rect x="100" y="160" width="16" height="26" rx="6" fill="var(--metal-xdk)"/>
+      <rect x="68" y="183" width="26" height="10" rx="5" fill="var(--zorb)"/><rect x="96" y="183" width="26" height="10" rx="5" fill="var(--zorb)"/>
+    </g>
+    <defs><linearGradient id="zorbShade" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+    <g class="zzz"><text x="138" y="30">z</text><text x="148" y="20">z</text><text x="158" y="10">Z</text></g>
+    <g class="charge"><rect x="140" y="6" width="28" height="14" rx="3" fill="none" stroke="var(--paused)" stroke-width="2"/><rect x="168" y="10" width="3" height="6" fill="var(--paused)"/><rect class="lvl" x="143" y="9" width="0" height="8"/></g>
+    <g class="alert"><circle cx="160" cy="18" r="13" fill="var(--blocked)"/><text x="160" y="25" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="19" fill="#fff">!</text></g>
+  </svg>
+</template>
+
 <script>
 const CREW = [
   { id: "gurb", name: "GURB", role: "Story writer",  quips: { working: "Ooh, plot twist incoming…", idle: "Dreaming in dialogue.", paused: "Recharging the imagination.", blocked: "Need a human hunch!" } },
   { id: "girb", name: "GIRB", role: "Story QA",      quips: { working: "Reading. Judging. Quietly.", idle: "…", paused: "Power nap. Don't make it weird.", blocked: "Waiting. Thrilling." } },
   { id: "frob", name: "FROB", role: "Game dev",      quips: { working: "Compiling something AWESOME!", idle: "Tinkering in sleep mode.", paused: "Cooling the cores!", blocked: "Hold up — this spec looks off!" } },
   { id: "frib", name: "FRIB", role: "Code QA",       quips: { working: "Inspecting. Every. Line.", idle: "Standing by. Vigilant.", paused: "Resuming shortly. Precisely.", blocked: "Not approving that." } },
+  { id: "glorb", name: "GLORB", role: "Image artist",  quips: { working: "Mixing moonlight and magenta…", idle: "Daydreaming in pastels.", paused: "Letting the paint dry.", blocked: "Out of paint (credits)!" } },
+  { id: "zorb", name: "ZORB", role: "Sound designer", quips: { working: "Hear that? That's the good stuff.", idle: "Listening to the silence.", paused: "Volume at zero. Recharging.", blocked: "The meter's run dry!" } },
 ];
 const STATE_LABEL = { working: "Working", idle: "Idle", paused: "Paused", blocked: "Needs you" };
 
