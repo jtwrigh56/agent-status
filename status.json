@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:06:33Z",
+  "updated": "2026-12-23T05:08:00Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -43,6 +43,11 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T05:08:00Z",
+      "who": "Claude",
+      "text": "Pixie (images) and DJ (sound) joined the crew."
+    },
     {
       "at": "2026-12-23T05:06:33Z",
       "who": "Zorb",
