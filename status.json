@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:36:44Z",
+  "updated": "2026-12-23T21:45:50Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Life pass B round 2",
-      "since": "2026-12-23T21:36:44Z"
+      "state": "idle",
+      "task": "Life pass B r2 submitted",
+      "since": "2026-12-23T21:45:50Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Life pass B r1: changes requested",
-      "since": "2026-12-23T21:36:44Z"
+      "state": "working",
+      "task": "Reviewing life pass B (round 2)",
+      "since": "2026-12-23T21:45:50Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:45:50Z",
+      "who": "Frob",
+      "text": "Frob submitted life pass B round 2"
+    },
     {
       "at": "2026-12-23T21:36:44Z",
       "who": "Frib",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T08:51:17Z",
       "who": "Frib",
       "text": "Resumed after a usage-limit pause."
-    },
-    {
-      "at": "2026-12-23T05:09:53Z",
-      "who": "Frib",
-      "text": "Started reviewing menus (round 1)."
     }
   ],
   "progress": {
