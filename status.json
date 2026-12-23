@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:57:20Z",
+  "updated": "2026-12-23T20:08:32Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T19:23:33Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Title layout, splash on all apps, review fixes",
-      "since": "2026-12-23T19:57:20Z"
+      "state": "idle",
+      "task": "images_2 submitted",
+      "since": "2026-12-23T20:08:32Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Images approved",
-      "since": "2026-12-23T19:57:20Z"
+      "state": "working",
+      "task": "Reviewing images_2 (round 1)",
+      "since": "2026-12-23T20:08:32Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:08:32Z",
+      "who": "Frob",
+      "text": "Frob submitted title layout + splash"
+    },
     {
       "at": "2026-12-23T19:57:20Z",
       "who": "Frib",
