@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-23T20:49:07Z",
+  "updated": "2026-12-23T20:49:34Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Delivery notices: chain + wording",
-      "since": "2026-12-23T20:49:07Z"
+      "state": "idle",
+      "task": "Delivery notices fixed",
+      "since": "2026-12-23T20:49:34Z"
     },
     "girb": {
       "state": "idle",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:49:34Z",
+      "who": "Gurb",
+      "text": "Gurb: delivery order + wording (committed)"
+    },
     {
       "at": "2026-12-23T20:49:07Z",
       "who": "Girb",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T05:04:36Z",
       "who": "Claude",
       "text": "15 images ready for picking."
-    },
-    {
-      "at": "2026-12-23T05:00:06Z",
-      "who": "Claude",
-      "text": "Generating 15 images (title, splash, glitch, post backgrounds, stickers)."
     }
   ],
   "progress": {
