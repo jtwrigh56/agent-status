@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:45:50Z",
+  "updated": "2026-12-23T21:50:12Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-23T21:45:50Z"
     },
     "pixie": {
-      "since": "2026-12-23T15:37:34Z",
-      "state": "idle",
-      "task": "Picks made; images queued for Frob"
+      "since": "2026-12-23T21:50:12Z",
+      "state": "working",
+      "task": "Fiona's cast avatar (3 versions)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:50:12Z",
+      "who": "Pixie",
+      "text": "Pixie started Fiona's cast picture"
+    },
     {
       "at": "2026-12-23T21:45:50Z",
       "who": "Frob",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T08:52:15Z",
       "who": "Frib",
       "text": "Menus round 1: changes requested (1 blocking: tests read the real settings file)."
-    },
-    {
-      "at": "2026-12-23T08:51:17Z",
-      "who": "Frib",
-      "text": "Resumed after a usage-limit pause."
     }
   ],
   "progress": {
