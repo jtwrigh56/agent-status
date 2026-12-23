@@ -83,9 +83,9 @@
 
   .top { display: flex; justify-content: space-between; align-items: center; position: relative; }
   .name { font-family: Orbitron, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .12em; color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
-  .role { font-size: 11px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
+  .role { font-size: 12px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
   .badge {
-    font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
     padding: 4px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap;
   }
   .badge.working { color: var(--working); box-shadow: 0 0 10px color-mix(in srgb, var(--working) 35%, transparent); }
@@ -99,8 +99,8 @@
   .bot[data-state="working"] .floor { opacity: 1; }
 
   .task { position: relative; font-size: 13px; line-height: 1.45; min-height: 38px; }
-  .task .label { color: var(--dim); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; display: block; margin-bottom: 2px; }
-  .meta { position: relative; display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--dim); }
+  .task .label { color: var(--dim); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .meta { position: relative; display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--dim); }
   .quip { position: relative; margin-top: 10px; font-size: 12px; color: color-mix(in srgb, var(--c) 70%, var(--text)); font-style: italic; min-height: 18px; }
 
   .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
@@ -114,12 +114,12 @@
   .you li::before { content: "▸"; color: var(--paused); }
   .empty { color: var(--dim); font-size: 12px; }
   .err { color: var(--blocked); font-size: 12px; margin-top: 8px; }
-  footer { margin-top: 28px; color: var(--dim); font-size: 11px; text-align: center; letter-spacing: .08em; }
+  footer { margin-top: 28px; color: var(--dim); font-size: 12px; text-align: center; }
 
   [hidden] { display: none !important; }
   /* ---------- mission ---------- */
-  .mission { margin-top: 10px; font-size: 12px; color: var(--dim); }
-  .mission .mlabel { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; margin-right: 4px; }
+  .mission { margin-top: 10px; font-size: 13px; color: var(--dim); }
+  .mission .mlabel { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; margin-right: 4px; }
   .mission b { color: var(--text); font-family: Orbitron, sans-serif; letter-spacing: .1em; }
   .past li { justify-content: space-between; }
   .past b { font-family: Orbitron, sans-serif; letter-spacing: .08em; }
@@ -128,17 +128,17 @@
   .prog .wide { grid-column: 1 / -1; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .tile { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: rgba(10, 16, 34, .55); }
-  .tile .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+  .tile .k { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
   .tile .v { font-family: Orbitron, sans-serif; font-size: 26px; font-weight: 700; margin-top: 4px; color: var(--text); }
-  .tile .s { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  .tile .s { font-size: 12px; color: var(--dim); margin-top: 2px; }
   .chap { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-bottom: 20px; }
-  .ch { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; font-size: 11px; background: rgba(10, 16, 34, .5); }
+  .ch { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; font-size: 12px; background: rgba(10, 16, 34, .5); }
   .ch b { font-family: Orbitron, sans-serif; font-size: 12px; letter-spacing: .1em; display: block; color: #8fd3ff; }
   .ch .nm { color: var(--text); text-transform: capitalize; min-height: 28px; margin: 3px 0 6px; line-height: 1.25; }
   .steps { display: flex; gap: 4px; }
   .steps i { flex: 1; height: 5px; border-radius: 3px; background: rgba(127, 139, 171, .25); }
   .steps i.on { background: var(--working); box-shadow: 0 0 6px color-mix(in srgb, var(--working) 60%, transparent); }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 10.5px; color: var(--dim); margin: -8px 0 16px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--dim); margin: -8px 0 16px; }
   .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--sw); }
   .goal { margin-bottom: 16px; }
   .goal-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-bottom: 6px; }
@@ -149,10 +149,10 @@
   .bar i { background: var(--sw); }
   .bar i.g-doing { animation: blink 1.6s ease-in-out infinite; }
   .items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .items span { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--sw) 70%, transparent); color: color-mix(in srgb, var(--sw) 55%, var(--text)); }
+  .items span { font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--sw) 70%, transparent); color: color-mix(in srgb, var(--sw) 55%, var(--text)); }
   .items span.g-next { color: var(--dim); }
   .rv { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .rv th { text-align: left; font-weight: 600; color: var(--dim); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 0 6px 8px 0; }
+  .rv th { text-align: left; font-weight: 600; color: var(--dim); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; padding: 0 6px 8px 0; }
   .rv td { padding: 8px 6px 8px 0; border-top: 1px dashed var(--line); }
   .rv td.n { font-family: Orbitron, sans-serif; font-weight: 700; }
   .pair { white-space: nowrap; }
@@ -162,11 +162,11 @@
   .spend .big { font-family: Orbitron, sans-serif; font-size: 22px; font-weight: 700; }
   .meter { height: 10px; border-radius: 6px; background: rgba(127, 139, 171, .18); overflow: hidden; }
   .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--dj), var(--pixie)); border-radius: 6px; }
-  .fine { font-size: 11px; color: var(--dim); margin-top: 6px; line-height: 1.45; }
+  .fine { font-size: 12.5px; color: var(--dim); margin-top: 6px; line-height: 1.45; }
   /* ---------- the office ---------- */
   .office-panel { margin-bottom: 22px; }
   .office-panel h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .office-panel h2 small { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .08em; color: var(--dim); text-transform: none; }
+  .office-panel h2 small { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: normal; color: var(--dim); text-transform: none; }
   .office-scroll { overflow-x: auto; overflow-y: hidden; border-radius: 14px; -webkit-overflow-scrolling: touch; }
   .office { position: relative; min-width: 620px; aspect-ratio: 1000 / 600; border-radius: 14px; overflow: hidden; background: #0c1226; }
   .office .plan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -196,12 +196,12 @@
   .ob.walking .wad { animation: waddle .32s ease-in-out infinite alternate; }
   .ob .tag {
     position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 3px;
-    font-family: Orbitron, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .12em;
+    font-family: Orbitron, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .1em;
     color: var(--c); white-space: nowrap; text-shadow: 0 1px 2px #000; pointer-events: none;
   }
   .ob .bub {
     position: absolute; left: 50%; bottom: 104%; transform: translate(-50%, 6px) scale(.85);
-    background: #f4f6ff; color: #141a2e; font-size: 11px; line-height: 1.3; font-weight: 600;
+    background: #f4f6ff; color: #141a2e; font-size: 12px; line-height: 1.3; font-weight: 600;
     padding: 5px 9px; border-radius: 12px; white-space: nowrap; max-width: 220px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, .4), 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent);
     opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 2;
@@ -1006,7 +1006,7 @@ function renderProgress() {
       `<div class="ch"><b>CH ${String(c.n).padStart(2, "0")}</b><div class="nm">${esc(c.name)}</div><div class="steps"><i class="${c.written ? "on" : ""}"></i><i class="${c.approved ? "on" : ""}"></i><i class="${c.playable ? "on" : ""}"></i></div></div>`).join("");
     document.getElementById("reviews").innerHTML = ["story", "code"].filter(k => st[k]).map(k => {
       const x = st[k];
-      return `<tr><td class="pair">${esc(x.maker)} → ${esc(x.reviewer)}<br><span style="color:var(--dim);font-size:11px">${k === "story" ? "story" : "code"}</span></td><td class="n">${x.units}</td><td class="n">${x.units ? (x.rounds / x.units).toFixed(1) : "—"}</td><td class="n">${x.units ? Math.round(100 * x.first_time / x.units) + "%" : "—"}</td><td class="n">${x.blocking}</td></tr>`;
+      return `<tr><td class="pair">${esc(x.maker)} → ${esc(x.reviewer)}<br><span style="color:var(--dim);font-size:12px">${k === "story" ? "story" : "code"}</span></td><td class="n">${x.units}</td><td class="n">${x.units ? (x.rounds / x.units).toFixed(1) : "—"}</td><td class="n">${x.units ? Math.round(100 * x.first_time / x.units) + "%" : "—"}</td><td class="n">${x.blocking}</td></tr>`;
     }).join("");
     document.getElementById("reviewsNote").textContent = "From the review reports in the game repo. Max 3 rounds per unit; reviewers never fix their own findings.";
   }
