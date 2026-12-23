@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T22:06:36Z",
+  "updated": "2026-12-23T22:13:19Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -14,13 +14,13 @@
     },
     "frob": {
       "state": "idle",
-      "task": "Fiona's cast submitted",
-      "since": "2026-12-23T22:06:36Z"
+      "task": "Standing by",
+      "since": "2026-12-23T22:13:19Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing Fiona's cast avatar",
-      "since": "2026-12-23T22:06:36Z"
+      "state": "idle",
+      "task": "Fiona's cast approved",
+      "since": "2026-12-23T22:13:19Z"
     },
     "pixie": {
       "since": "2026-12-23T21:59:09Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T22:13:19Z",
+      "who": "Frib",
+      "text": "Frib: fiona_cast APPROVED (committed)"
+    },
     {
       "at": "2026-12-23T22:06:36Z",
       "who": "Frob",
@@ -235,15 +240,10 @@
       "at": "2026-12-23T14:33:17Z",
       "who": "Pixie",
       "text": "Pixie delivered 12 feed posts + 2 haunted images (14 calls)"
-    },
-    {
-      "at": "2026-12-23T14:28:08Z",
-      "who": "Pixie",
-      "text": "Pixie started feed posts and haunted art"
     }
   ],
   "progress": {
-    "computed": "2026-12-23T21:53:10Z",
+    "computed": "2026-12-23T22:13:19Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -257,10 +257,10 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 33,
-        "approved": 33,
-        "first_time": 16,
-        "rounds": 52,
+        "units": 34,
+        "approved": 34,
+        "first_time": 17,
+        "rounds": 53,
         "blocking": 35
       }
     },
@@ -329,8 +329,12 @@
         "playable": true
       }
     ],
-    "approved_units": 53,
+    "approved_units": 54,
     "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "feat: fiona_cast approved"
+      },
       {
         "date": "2026-12-23",
         "text": "feat: life_pass_b approved"
@@ -350,10 +354,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: images approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: svg_icons_2 approved"
       }
     ],
     "first_date": "2026-11-06"
