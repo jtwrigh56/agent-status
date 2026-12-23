@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T20:08:32Z",
+  "updated": "2026-12-23T20:15:22Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T19:23:33Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "images_2 submitted",
-      "since": "2026-12-23T20:08:32Z"
+      "state": "working",
+      "task": "Life pass part A: ambient engine, sounds, idle nudges",
+      "since": "2026-12-23T20:15:22Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing images_2 (round 1)",
-      "since": "2026-12-23T20:08:32Z"
+      "state": "idle",
+      "task": "images_2 approved",
+      "since": "2026-12-23T20:15:22Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:15:22Z",
+      "who": "Frib",
+      "text": "Frib: images_2 APPROVED (committed)"
+    },
     {
       "at": "2026-12-23T20:08:32Z",
       "who": "Frob",
@@ -233,7 +238,7 @@
     }
   ],
   "progress": {
-    "computed": "2026-12-23T19:57:20Z",
+    "computed": "2026-12-23T20:15:22Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -247,16 +252,20 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 30,
-        "approved": 30,
-        "first_time": 15,
-        "rounds": 47,
+        "units": 31,
+        "approved": 31,
+        "first_time": 16,
+        "rounds": 48,
         "blocking": 32
       }
     },
     "chapters": [],
-    "approved_units": 49,
+    "approved_units": 50,
     "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "feat: images_2 approved"
+      },
       {
         "date": "2026-12-23",
         "text": "feat: images approved"
@@ -276,10 +285,6 @@
       {
         "date": "2026-12-23",
         "text": "story: life_pass approved"
-      },
-      {
-        "date": "2026-12-22",
-        "text": "feat: sound_pack approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -316,7 +321,7 @@
         },
         {
           "t": "Build the system",
-          "s": "next"
+          "s": "doing"
         },
         {
           "t": "Code review",
@@ -349,7 +354,7 @@
         },
         {
           "t": "Title layout and splash on all apps",
-          "s": "doing"
+          "s": "done"
         }
       ]
     },
