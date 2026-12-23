@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:50:56Z",
+  "updated": "2026-12-23T15:58:50Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T15:50:56Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "",
-      "since": "2026-12-23T09:04:08Z"
+      "state": "working",
+      "task": "Icon batch 2 (svg_icons_2)",
+      "since": "2026-12-23T15:58:50Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing menus (round 2)",
-      "since": "2026-12-23T09:04:08Z"
+      "state": "idle",
+      "task": "Menus approved",
+      "since": "2026-12-23T15:58:50Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -38,6 +38,11 @@
     "4 life-pass questions on the answers page"
   ],
   "log": [
+    {
+      "at": "2026-12-23T15:58:50Z",
+      "who": "Frib",
+      "text": "Frib: menus r2 APPROVED (committed 78db228)"
+    },
     {
       "at": "2026-12-23T15:50:56Z",
       "who": "Girb",
