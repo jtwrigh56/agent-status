@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:53:15Z",
+  "updated": "2026-12-23T19:54:59Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T19:54:59Z",
+      "who": null,
+      "text": "Mission Control now tracks missions; VIRAL is the current one"
+    },
     {
       "at": "2026-12-23T19:50:17Z",
       "who": null,
@@ -218,7 +223,7 @@
     }
   ],
   "progress": {
-    "computed": "2026-12-23T19:49:56Z",
+    "computed": "2026-12-23T19:54:37Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -239,71 +244,7 @@
         "blocking": 32
       }
     },
-    "chapters": [
-      {
-        "n": 1,
-        "name": "intro",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 2,
-        "name": "lucky night",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 3,
-        "name": "giving back",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 4,
-        "name": "hidden gems",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 5,
-        "name": "haunted hotel",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 6,
-        "name": "stage three",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 7,
-        "name": "perfect shot",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 8,
-        "name": "the leak",
-        "written": true,
-        "approved": true,
-        "playable": true
-      },
-      {
-        "n": 9,
-        "name": "endgame",
-        "written": true,
-        "approved": true,
-        "playable": true
-      }
-    ],
+    "chapters": [],
     "approved_units": 48,
     "recent": [
       {
@@ -440,5 +381,12 @@
         }
       ]
     }
-  ]
+  ],
+  "mission": {
+    "name": "VIRAL",
+    "repo": "../my-game",
+    "kind": "Horror game",
+    "started": "2026-11-06",
+    "chapters": true
+  }
 }
