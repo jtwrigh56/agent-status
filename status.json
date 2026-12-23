@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:48:59Z",
+  "updated": "2026-12-23T19:50:17Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T19:50:17Z",
+      "who": null,
+      "text": "Mission Control: progress and AI spend panels"
+    },
     {
       "at": "2026-12-23T19:48:59Z",
       "who": "Frob",
@@ -210,6 +215,226 @@
       "at": "2026-12-23T04:49:04Z",
       "who": "Frib",
       "text": "Approved sound_pack (round 1). Sound effects are in."
+    }
+  ],
+  "progress": {
+    "computed": "2026-12-23T19:49:56Z",
+    "stats": {
+      "story": {
+        "maker": "Gurb",
+        "reviewer": "Girb",
+        "units": 19,
+        "approved": 19,
+        "first_time": 6,
+        "rounds": 39,
+        "blocking": 36
+      },
+      "code": {
+        "maker": "Frob",
+        "reviewer": "Frib",
+        "units": 29,
+        "approved": 29,
+        "first_time": 14,
+        "rounds": 46,
+        "blocking": 32
+      }
+    },
+    "chapters": [
+      {
+        "n": 1,
+        "name": "intro",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 2,
+        "name": "lucky night",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 3,
+        "name": "giving back",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 4,
+        "name": "hidden gems",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 5,
+        "name": "haunted hotel",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 6,
+        "name": "stage three",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 7,
+        "name": "perfect shot",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 8,
+        "name": "the leak",
+        "written": true,
+        "approved": true,
+        "playable": true
+      },
+      {
+        "n": 9,
+        "name": "endgame",
+        "written": true,
+        "approved": true,
+        "playable": true
+      }
+    ],
+    "approved_units": 48,
+    "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "feat: svg_icons_2 approved"
+      },
+      {
+        "date": "2026-12-23",
+        "text": "story: life_pass_answers approved"
+      },
+      {
+        "date": "2026-12-23",
+        "text": "feat: menus approved"
+      },
+      {
+        "date": "2026-12-23",
+        "text": "story: life_pass approved"
+      },
+      {
+        "date": "2026-12-22",
+        "text": "feat: sound_pack approved"
+      },
+      {
+        "date": "2026-12-22",
+        "text": "feat: svg_icons approved"
+      }
+    ],
+    "first_date": "2026-11-06"
+  },
+  "spend": {
+    "gemini": {
+      "calls": 30,
+      "usd": 1.2,
+      "label": "Gemini images",
+      "credit": 5.0,
+      "note": "about $0.04 per image"
+    },
+    "elevenlabs": {
+      "calls": 45,
+      "label": "ElevenLabs sounds",
+      "note": "plan credits, no extra charges"
+    }
+  },
+  "roadmap": [
+    {
+      "name": "Life pass",
+      "items": [
+        {
+          "t": "Background content written",
+          "s": "done"
+        },
+        {
+          "t": "Sounds picked",
+          "s": "done"
+        },
+        {
+          "t": "Images imported",
+          "s": "doing"
+        },
+        {
+          "t": "Build the system",
+          "s": "next"
+        },
+        {
+          "t": "Code review",
+          "s": "next"
+        }
+      ]
+    },
+    {
+      "name": "Art and sound",
+      "items": [
+        {
+          "t": "Icon batches 1 and 2",
+          "s": "done"
+        },
+        {
+          "t": "Sound pack and CO chirp",
+          "s": "done"
+        },
+        {
+          "t": "Image picks in game",
+          "s": "doing"
+        },
+        {
+          "t": "Rammiel portraits",
+          "s": "waiting"
+        },
+        {
+          "t": "Six intro videos",
+          "s": "waiting"
+        }
+      ]
+    },
+    {
+      "name": "Story",
+      "items": [
+        {
+          "t": "Chapters 1 to 9",
+          "s": "done"
+        },
+        {
+          "t": "Life pass content",
+          "s": "done"
+        },
+        {
+          "t": "Fiona refusal branch",
+          "s": "waiting"
+        }
+      ]
+    },
+    {
+      "name": "Polish and release",
+      "items": [
+        {
+          "t": "Menus and settings",
+          "s": "done"
+        },
+        {
+          "t": "Smaller download (lossy photos)",
+          "s": "next"
+        },
+        {
+          "t": "Mac manual checks",
+          "s": "waiting"
+        },
+        {
+          "t": "Playtest",
+          "s": "waiting"
+        }
+      ]
     }
   ]
 }
