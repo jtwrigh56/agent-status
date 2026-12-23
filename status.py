@@ -115,7 +115,7 @@ def git_log(repo):
     return [l.split("\t", 1) for l in r.stdout.splitlines() if "\t" in l]
 
 
-def progress(repo, chapters=True):
+def progress(repo, with_chapters=True):
     units = {}
     for f in glob.glob(os.path.join(repo, "docs", "reviews", "*.md")):
         m = re.match(r"(code|story)-(.+)-r(\d+)\.md$", os.path.basename(f))
@@ -146,7 +146,7 @@ def progress(repo, chapters=True):
         if k == "story" and m and not m.group(2).startswith(("comments", "dm")):
             names.setdefault(m.group(1), m.group(2).replace("_", " "))
     scripts = os.path.join(repo, "docs", "story", "scripts")
-    for n in (range(1, 10) if chapters else []):
+    for n in (range(1, 10) if with_chapters else []):
         c = f"{n:02d}"
         written = bool(glob.glob(os.path.join(scripts, f"ch{c}_*.json")))
         s_ok = any(re.match(rf"story: ch{c}_\S+ approved", s) for _, s in approved)
