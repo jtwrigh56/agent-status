@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:09:53Z",
+  "updated": "2026-12-23T08:51:17Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -43,6 +43,11 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T08:51:17Z",
+      "who": "Frib",
+      "text": "Resumed after a usage-limit pause."
+    },
     {
       "at": "2026-12-23T05:09:53Z",
       "who": "Frib",
