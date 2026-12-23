@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:51:26Z",
+  "updated": "2026-12-23T21:53:10Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -14,13 +14,13 @@
     },
     "frob": {
       "state": "idle",
-      "task": "Life pass B r2 submitted",
-      "since": "2026-12-23T21:45:50Z"
+      "task": "Life pass done; next: Fiona's cast avatar",
+      "since": "2026-12-23T21:53:10Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing life pass B (round 2)",
-      "since": "2026-12-23T21:45:50Z"
+      "state": "idle",
+      "task": "Life pass B approved",
+      "since": "2026-12-23T21:53:10Z"
     },
     "pixie": {
       "since": "2026-12-23T21:51:26Z",
@@ -42,6 +42,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:53:10Z",
+      "who": "Frib",
+      "text": "Frib: life_pass_b r2 APPROVED — life pass complete"
+    },
     {
       "at": "2026-12-23T21:51:26Z",
       "who": "Pixie",
@@ -236,15 +241,10 @@
       "at": "2026-12-23T09:04:08Z",
       "who": "Frob",
       "text": "Menus round 2 done: tests can't see your settings file."
-    },
-    {
-      "at": "2026-12-23T08:52:15Z",
-      "who": "Frob",
-      "text": "Fixing Frib's blocking item."
     }
   ],
   "progress": {
-    "computed": "2026-12-23T21:13:10Z",
+    "computed": "2026-12-23T21:53:10Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -258,11 +258,11 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 32,
-        "approved": 32,
+        "units": 33,
+        "approved": 33,
         "first_time": 16,
-        "rounds": 50,
-        "blocking": 34
+        "rounds": 52,
+        "blocking": 35
       }
     },
     "chapters": [
@@ -330,8 +330,12 @@
         "playable": true
       }
     ],
-    "approved_units": 52,
+    "approved_units": 53,
     "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "feat: life_pass_b approved"
+      },
       {
         "date": "2026-12-23",
         "text": "feat: life_pass_a approved"
@@ -351,10 +355,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: svg_icons_2 approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "story: life_pass_answers approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -395,7 +395,7 @@
         },
         {
           "t": "Code review",
-          "s": "doing"
+          "s": "done"
         },
         {
           "t": "Ambience slider and repeat rule",
