@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:40:17Z",
+  "updated": "2026-12-23T15:42:41Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -28,16 +28,21 @@
       "task": "Picks made; images queued for Frob"
     },
     "dj": {
-      "since": "2026-12-23T15:40:17Z",
-      "state": "working",
-      "task": "Life pass: ambience loops + UI taps"
+      "since": "2026-12-23T15:42:41Z",
+      "state": "idle",
+      "task": "Life pass sounds done; waiting on picks"
     }
   },
   "waiting_on_you": [
-    "remove",
-    "image picks"
+    "add",
+    "Pick life-pass sounds"
   ],
   "log": [
+    {
+      "at": "2026-12-23T15:42:41Z",
+      "who": "DJ",
+      "text": "DJ delivered 17 sounds (18 calls)"
+    },
     {
       "at": "2026-12-23T15:40:17Z",
       "who": "Gurb",
