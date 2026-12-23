@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control</title>
+<meta name="description" content="Live status of the robot crew building the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070a14;
+    --bg2: #0d1324;
+    --panel: rgba(18, 26, 48, .78);
+    --line: rgba(120, 160, 255, .18);
+    --text: #dfe8ff;
+    --dim: #7f8bab;
+    --grid: rgba(80, 120, 255, .07);
+    --working: #39ff9f;
+    --idle: #6b7aa1;
+    --paused: #ffc247;
+    --blocked: #ff4d6d;
+    --gurb: #ff9f43;
+    --girb: #2ee6d6;
+    --frob: #b18cff;
+    --frib: #ff5a5a;
+    --metal: #c9d3ea;
+    --metal-dk: #8a96b5;
+    --metal-xdk: #4b5675;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(90, 70, 255, .18), transparent 60%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--bg);
+    color: var(--text);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between;
+    border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 24px;
+  }
+  h1 {
+    font-family: Orbitron, sans-serif; font-weight: 900; letter-spacing: .14em;
+    font-size: clamp(22px, 5vw, 38px); margin: 0;
+    background: linear-gradient(90deg, #8fd3ff, #b18cff 55%, #ff7ac8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 24px rgba(140, 120, 255, .25);
+  }
+  .sub { color: var(--dim); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; }
+  .uplink { font-size: 12px; color: var(--dim); text-align: right; line-height: 1.7; }
+  .uplink b { color: var(--text); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--working); box-shadow: 0 0 10px var(--working); animation: blink 2s infinite; }
+  .uplink.stale .dot { background: var(--paused); box-shadow: 0 0 10px var(--paused); }
+  .uplink.offline .dot { background: var(--blocked); box-shadow: 0 0 10px var(--blocked); animation: none; }
+
+  .crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .bot {
+    --c: var(--frob);
+    position: relative; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 14px 16px 16px; backdrop-filter: blur(6px);
+    transition: border-color .4s, box-shadow .4s;
+  }
+  .bot::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(260px 180px at 50% 30%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+    opacity: .35; transition: opacity .4s;
+  }
+  .bot[data-state="working"] { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 22%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent); }
+  .bot[data-state="working"]::before { opacity: 1; }
+  .bot[data-state="blocked"] { border-color: color-mix(in srgb, var(--blocked) 60%, transparent); }
+  .bot.gurb { --c: var(--gurb); } .bot.girb { --c: var(--girb); } .bot.frob { --c: var(--frob); } .bot.frib { --c: var(--frib); }
+
+  .top { display: flex; justify-content: space-between; align-items: center; position: relative; }
+  .name { font-family: Orbitron, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: .12em; color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
+  .role { font-size: 11px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
+  .badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap;
+  }
+  .badge.working { color: var(--working); box-shadow: 0 0 10px color-mix(in srgb, var(--working) 35%, transparent); }
+  .badge.idle { color: var(--idle); }
+  .badge.paused { color: var(--paused); }
+  .badge.blocked { color: var(--blocked); animation: blink 1.2s infinite; }
+
+  .stage { position: relative; height: 210px; display: grid; place-items: center; margin: 4px 0 6px; }
+  .stage svg { width: 190px; height: 210px; overflow: visible; }
+  .floor { position: absolute; bottom: 6px; left: 50%; width: 150px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent); opacity: .5; }
+  .bot[data-state="working"] .floor { opacity: 1; }
+
+  .task { position: relative; font-size: 13px; line-height: 1.45; min-height: 38px; }
+  .task .label { color: var(--dim); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .meta { position: relative; display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--dim); }
+  .quip { position: relative; margin-top: 10px; font-size: 12px; color: color-mix(in srgb, var(--c) 70%, var(--text)); font-style: italic; min-height: 18px; }
+
+  .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .panel h2 { font-family: Orbitron, sans-serif; font-size: 13px; letter-spacing: .2em; margin: 0 0 12px; color: #8fd3ff; text-transform: uppercase; }
+  .panel ul { list-style: none; margin: 0; padding: 0; }
+  .panel li { font-size: 12.5px; line-height: 1.45; padding: 8px 0; border-top: 1px dashed var(--line); display: flex; gap: 10px; }
+  .panel li:first-child { border-top: 0; }
+  .when { color: var(--dim); white-space: nowrap; min-width: 62px; }
+  .who { font-weight: 600; }
+  .you li::before { content: "▸"; color: var(--paused); }
+  .empty { color: var(--dim); font-size: 12px; }
+  .err { color: var(--blocked); font-size: 12px; margin-top: 8px; }
+  footer { margin-top: 28px; color: var(--dim); font-size: 11px; text-align: center; letter-spacing: .08em; }
+
+  /* ---------- robot animation ---------- */
+  .eye-closed { display: none; }
+  .bot[data-state="idle"] .eye-open, .bot[data-state="paused"] .eye-open { display: none; }
+  .bot[data-state="idle"] .eye-closed, .bot[data-state="paused"] .eye-closed { display: inline; }
+  .glow { filter: drop-shadow(0 0 4px var(--c)); }
+  .bot[data-state="idle"] .glow, .bot[data-state="paused"] .glow { filter: none; opacity: .5; }
+  .bot[data-state="idle"] svg, .bot[data-state="paused"] svg { filter: saturate(.45) brightness(.82); }
+
+  .bot[data-state="working"] .body-bob { animation: bob 1.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .bot[data-state="idle"] .body-bob { animation: breathe 4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .bot[data-state="working"] .antenna-light { animation: blink .7s steps(2) infinite; }
+  .antenna-light { fill: var(--c); }
+  .bot[data-state="idle"] .antenna-light { fill: var(--metal-xdk); }
+
+  /* Gurb: scribbling quill */
+  .bot[data-state="working"] .gurb-arm { animation: scribble .45s ease-in-out infinite alternate; transform-origin: 30% 10%; transform-box: fill-box; }
+  .bot[data-state="working"] .gurb-head { animation: tilt 2.4s ease-in-out infinite; transform-origin: 50% 90%; transform-box: fill-box; }
+  .bot[data-state="working"] .gurb-page line { animation: write 1.8s linear infinite; stroke-dasharray: 60; }
+  /* Girb: scanning visor */
+  .bot[data-state="working"] .girb-scan { animation: scan 2.2s ease-in-out infinite alternate; }
+  .bot[data-state="working"] .girb-brow { animation: brow 5s ease-in-out infinite; transform-origin: 0 50%; transform-box: fill-box; }
+  /* Frob: spinning gear + hammering wrench */
+  .bot[data-state="working"] .frob-gear { animation: spin 2.4s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .bot[data-state="working"] .frob-arm { animation: hammer .5s ease-in-out infinite alternate; transform-origin: 15% 15%; transform-box: fill-box; }
+  /* Frib: scanner beam */
+  .frib-beam { opacity: 0; }
+  .bot[data-state="working"] .frib-beam { opacity: 1; animation: beam 1.8s ease-in-out infinite alternate; }
+  .bot[data-state="working"] .frib-check { animation: tick 1.8s ease-in-out infinite; }
+
+  .zzz { display: none; font-family: Orbitron, sans-serif; fill: var(--dim); font-size: 16px; font-weight: 700; }
+  .bot[data-state="idle"] .zzz { display: inline; }
+  .zzz text { animation: zzz 3s ease-in-out infinite; opacity: 0; }
+  .zzz text:nth-child(2) { animation-delay: 1s; } .zzz text:nth-child(3) { animation-delay: 2s; }
+  .charge { display: none; } .bot[data-state="paused"] .charge { display: inline; }
+  .charge rect.lvl { animation: charge 2s steps(4) infinite; fill: var(--paused); }
+  .alert { display: none; } .bot[data-state="blocked"] .alert { display: inline; animation: blink 1s infinite; }
+
+  @keyframes blink { 50% { opacity: .25; } }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  @keyframes breathe { 50% { transform: translateY(1.5px) scaleY(.985); } }
+  @keyframes tilt { 25% { transform: rotate(-5deg); } 75% { transform: rotate(4deg); } }
+  @keyframes scribble { from { transform: rotate(-8deg); } to { transform: rotate(10deg) translateY(2px); } }
+  @keyframes write { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+  @keyframes scan { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+  @keyframes brow { 0%, 80%, 100% { transform: rotate(0); } 85%, 95% { transform: rotate(-14deg) translateY(-2px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes hammer { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+  @keyframes beam { from { transform: translateY(0); } to { transform: translateY(62px); } }
+  @keyframes tick { 0%, 60% { opacity: .15; } 70%, 100% { opacity: 1; } }
+  @keyframes zzz { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px); } }
+  @keyframes charge { from { width: 0; } to { width: 22px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>MISSION CONTROL</h1>
+      <div class="sub">Robot crew · live status</div>
+    </div>
+    <div class="uplink" id="uplink"><span class="dot"></span><b id="uplinkText">Connecting…</b><br><span id="updated">—</span></div>
+  </header>
+
+  <section class="crew" id="crew"></section>
+
+  <section class="panels">
+    <div class="panel you">
+      <h2>Waiting on you</h2>
+      <ul id="waiting"><li class="empty">Nothing right now.</li></ul>
+    </div>
+    <div class="panel">
+      <h2>Mission log</h2>
+      <ul id="log"><li class="empty">No transmissions yet.</li></ul>
+    </div>
+  </section>
+  <div class="err" id="err" hidden></div>
+  <footer>Refreshes every 60 seconds · coordinator: Claude</footer>
+</div>
+
+<!-- ============ robot artwork ============ -->
+<template id="art-gurb">
+  <svg viewBox="0 0 190 210" aria-hidden="true">
+    <g class="body-bob">
+      <g class="gurb-head">
+        <path d="M95 22 C 100 10, 114 12, 112 4" stroke="var(--metal-dk)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path class="antenna-light glow" d="M108 0 l9 -2 -3 9 z"/>
+        <ellipse cx="95" cy="62" rx="46" ry="40" fill="var(--metal)"/>
+        <ellipse cx="95" cy="62" rx="46" ry="40" fill="url(#gurbShade)"/>
+        <rect x="58" y="44" width="74" height="40" rx="20" fill="#16203a"/>
+        <g class="eye-open glow"><circle cx="80" cy="63" r="10" fill="var(--gurb)"/><circle cx="111" cy="63" r="7" fill="var(--gurb)"/><circle cx="83" cy="60" r="3" fill="#fff"/><circle cx="113" cy="60" r="2" fill="#fff"/></g>
+        <g class="eye-closed"><path d="M71 64 q9 6 18 0 M104 64 q7 5 14 0" stroke="var(--gurb)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <path d="M84 92 q11 8 22 0" stroke="var(--metal-xdk)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="49" cy="62" r="7" fill="var(--gurb)"/><circle cx="141" cy="62" r="7" fill="var(--gurb)"/>
+      </g>
+      <rect x="62" y="104" width="66" height="60" rx="18" fill="var(--metal-dk)"/>
+      <rect x="74" y="116" width="42" height="12" rx="6" fill="#16203a"/>
+      <circle class="antenna-light glow" cx="82" cy="122" r="3"/><circle cx="95" cy="122" r="3" fill="var(--metal-xdk)"/><circle cx="108" cy="122" r="3" fill="var(--metal-xdk)"/>
+      <g class="gurb-page">
+        <rect x="18" y="128" width="46" height="56" rx="4" fill="#f4efe1" transform="rotate(-8 40 156)"/>
+        <g transform="rotate(-8 40 156)" stroke="#8a7f66" stroke-width="2" stroke-linecap="round"><line x1="25" y1="142" x2="56" y2="142"/><line x1="25" y1="152" x2="58" y2="152"/><line x1="25" y1="162" x2="50" y2="162"/><line x1="25" y1="172" x2="55" y2="172"/></g>
+      </g>
+      <g class="gurb-arm">
+        <path d="M66 126 C 52 132, 52 146, 58 152" stroke="var(--metal-dk)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M58 152 l-8 22" stroke="var(--gurb)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M58 152 c 10 -12 18 -10 22 -24 c -10 4 -18 10 -22 24z" fill="var(--gurb)" opacity=".85"/>
+      </g>
+      <path d="M128 124 c 14 4 18 18 12 28" stroke="var(--metal-dk)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <rect x="72" y="162" width="16" height="26" rx="6" fill="var(--metal-xdk)"/><rect x="102" y="162" width="16" height="26" rx="6" fill="var(--metal-xdk)"/>
+      <rect x="66" y="184" width="26" height="10" rx="5" fill="var(--gurb)"/><rect x="98" y="184" width="26" height="10" rx="5" fill="var(--gurb)"/>
+    </g>
+    <defs><radialGradient id="gurbShade" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>
+    <g class="zzz"><text x="138" y="30">z</text><text x="148" y="20">z</text><text x="158" y="10">Z</text></g>
+    <g class="charge"><rect x="140" y="6" width="28" height="14" rx="3" fill="none" stroke="var(--paused)" stroke-width="2"/><rect x="168" y="10" width="3" height="6" fill="var(--paused)"/><rect class="lvl" x="143" y="9" width="0" height="8"/></g>
+    <g class="alert"><circle cx="160" cy="18" r="13" fill="var(--blocked)"/><text x="160" y="25" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="19" fill="#fff">!</text></g>
+  </svg>
+</template>
+
+<template id="art-girb">
+  <svg viewBox="0 0 190 210" aria-hidden="true">
+    <g class="body-bob">
+      <line x1="95" y1="20" x2="95" y2="6" stroke="var(--metal-dk)" stroke-width="3"/>
+      <rect class="antenna-light glow" x="89" y="0" width="12" height="6" rx="2"/>
+      <rect x="62" y="20" width="66" height="80" rx="14" fill="var(--metal)"/>
+      <rect x="62" y="20" width="66" height="80" rx="14" fill="url(#girbShade)"/>
+      <rect x="68" y="44" width="54" height="20" rx="10" fill="#0f1830"/>
+      <g class="eye-open"><g class="girb-scan"><rect class="glow" x="88" y="49" width="14" height="10" rx="5" fill="var(--girb)"/></g></g>
+      <g class="eye-closed"><line x1="76" y1="54" x2="114" y2="54" stroke="var(--girb)" stroke-width="3" stroke-linecap="round"/></g>
+      <path class="girb-brow" d="M70 37 L 92 33" stroke="var(--metal-xdk)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 35 L 120 37" stroke="var(--metal-xdk)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="113" cy="54" r="13" fill="none" stroke="var(--girb)" stroke-width="2" opacity=".8"/>
+      <path d="M124 62 q 6 14 2 26" stroke="var(--girb)" stroke-width="1.5" fill="none" opacity=".7"/>
+      <path d="M84 82 h18 q4 0 6 -3" stroke="var(--metal-xdk)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="88" y="100" width="14" height="8" fill="var(--metal-dk)"/>
+      <path d="M70 108 h50 l-6 58 h-38 z" fill="var(--metal-dk)"/>
+      <path d="M66 124 C 90 140, 104 140, 124 124" stroke="var(--metal)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M68 128 C 88 146, 106 146, 122 128" stroke="var(--metal-xdk)" stroke-width="2" fill="none" opacity=".6"/>
+      <rect x="90" y="150" width="10" height="6" rx="2" class="antenna-light"/>
+      <rect x="80" y="166" width="12" height="24" rx="5" fill="var(--metal-xdk)"/><rect x="98" y="166" width="12" height="24" rx="5" fill="var(--metal-xdk)"/>
+      <rect x="74" y="186" width="22" height="9" rx="4" fill="var(--girb)"/><rect x="94" y="186" width="22" height="9" rx="4" fill="var(--girb)"/>
+    </g>
+    <defs><linearGradient id="girbShade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+    <g class="zzz"><text x="134" y="30">z</text><text x="144" y="20">z</text><text x="154" y="10">Z</text></g>
+    <g class="charge"><rect x="140" y="6" width="28" height="14" rx="3" fill="none" stroke="var(--paused)" stroke-width="2"/><rect x="168" y="10" width="3" height="6" fill="var(--paused)"/><rect class="lvl" x="143" y="9" width="0" height="8"/></g>
+    <g class="alert"><circle cx="160" cy="18" r="13" fill="var(--blocked)"/><text x="160" y="25" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="19" fill="#fff">!</text></g>
+  </svg>
+</template>
+
+<template id="art-frob">
+  <svg viewBox="0 0 190 210" aria-hidden="true">
+    <g class="body-bob">
+      <path d="M60 22 l-8 -14 M130 22 l8 -14" stroke="var(--metal-dk)" stroke-width="3" stroke-linecap="round"/>
+      <circle class="antenna-light glow" cx="51" cy="7" r="5"/><circle class="antenna-light glow" cx="139" cy="7" r="5"/>
+      <rect x="40" y="20" width="110" height="78" rx="16" fill="var(--metal)"/>
+      <rect x="40" y="20" width="110" height="78" rx="16" fill="url(#frobShade)"/>
+      <rect x="50" y="34" width="90" height="52" rx="10" fill="#120f2a"/>
+      <g fill="none" stroke="var(--frob)" stroke-width="3"><rect x="58" y="40" width="30" height="22" rx="4"/><rect x="102" y="40" width="30" height="22" rx="4"/><path d="M88 49 h14"/></g>
+      <g class="eye-open glow"><rect x="67" y="45" width="12" height="12" rx="2" fill="var(--frob)"/><rect x="111" y="45" width="12" height="12" rx="2" fill="var(--frob)"/></g>
+      <g class="eye-closed"><path d="M64 52 h18 M108 52 h18" stroke="var(--frob)" stroke-width="3" stroke-linecap="round"/></g>
+      <path class="glow" d="M70 70 q25 16 50 0" stroke="var(--frob)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="54" y="104" width="82" height="62" rx="12" fill="var(--metal-dk)"/>
+      <g class="frob-gear" transform="translate(95 135)">
+        <g fill="var(--frob)"><circle r="14"/><rect x="-3.5" y="-19" width="7" height="8"/><rect x="-3.5" y="11" width="7" height="8"/><rect x="-19" y="-3.5" width="8" height="7"/><rect x="11" y="-3.5" width="8" height="7"/><rect x="-3.5" y="-19" width="7" height="8" transform="rotate(45)"/><rect x="-3.5" y="11" width="7" height="8" transform="rotate(45)"/><rect x="-19" y="-3.5" width="8" height="7" transform="rotate(45)"/><rect x="11" y="-3.5" width="8" height="7" transform="rotate(45)"/></g>
+        <circle r="5" fill="var(--metal-dk)"/>
+      </g>
+      <path d="M56 118 C 38 124, 34 140, 40 154" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g class="frob-arm">
+        <path d="M134 118 C 152 118, 158 104, 156 92" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M156 92 l-2 -22" stroke="var(--metal-xdk)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M144 64 a 11 11 0 1 0 20 0 l -5 6 h-10 z" fill="var(--metal-xdk)"/>
+      </g>
+      <rect x="64" y="164" width="20" height="24" rx="6" fill="var(--metal-xdk)"/><rect x="106" y="164" width="20" height="24" rx="6" fill="var(--metal-xdk)"/>
+      <rect x="56" y="184" width="32" height="11" rx="5" fill="var(--frob)"/><rect x="102" y="184" width="32" height="11" rx="5" fill="var(--frob)"/>
+    </g>
+    <defs><linearGradient id="frobShade" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+    <g class="zzz"><text x="150" y="40">z</text><text x="160" y="30">z</text><text x="170" y="20">Z</text></g>
+    <g class="charge"><rect x="146" y="10" width="28" height="14" rx="3" fill="none" stroke="var(--paused)" stroke-width="2"/><rect x="174" y="14" width="3" height="6" fill="var(--paused)"/><rect class="lvl" x="149" y="13" width="0" height="8"/></g>
+    <g class="alert"><circle cx="166" cy="20" r="13" fill="var(--blocked)"/><text x="166" y="27" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="19" fill="#fff">!</text></g>
+  </svg>
+</template>
+
+<template id="art-frib">
+  <svg viewBox="0 0 190 210" aria-hidden="true">
+    <g class="body-bob">
+      <path d="M95 18 V4" stroke="var(--metal-dk)" stroke-width="4"/>
+      <polygon class="antenna-light glow" points="95,0 101,6 95,12 89,6"/>
+      <path d="M56 18 H134 L126 96 H64 Z" fill="var(--metal)"/>
+      <path d="M56 18 H134 L126 96 H64 Z" fill="url(#fribShade)"/>
+      <path d="M66 40 H124 L121 58 H69 Z" fill="#1a0f16"/>
+      <g class="eye-open"><rect class="glow" x="72" y="46" width="46" height="6" rx="3" fill="var(--frib)"/></g>
+      <g class="eye-closed"><line x1="74" y1="50" x2="116" y2="50" stroke="var(--frib)" stroke-width="2" stroke-dasharray="4 4"/></g>
+      <path d="M68 33 L 88 37 M122 33 L 102 37" stroke="var(--metal-xdk)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="80" y="74" width="30" height="5" rx="2" fill="var(--metal-xdk)"/>
+      <rect x="70" y="96" width="50" height="8" fill="var(--metal-dk)"/>
+      <path d="M58 104 H132 L126 166 H64 Z" fill="var(--metal-dk)"/>
+      <path d="M58 112 C 44 120, 44 140, 54 150" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g>
+        <rect x="118" y="112" width="52" height="66" rx="5" fill="#e9edf6"/>
+        <rect x="134" y="106" width="20" height="10" rx="3" fill="var(--metal-xdk)"/>
+        <g stroke="#9aa3ba" stroke-width="2.5" stroke-linecap="round"><line x1="138" y1="128" x2="162" y2="128"/><line x1="138" y1="142" x2="162" y2="142"/><line x1="138" y1="156" x2="158" y2="156"/><line x1="138" y1="168" x2="160" y2="168"/></g>
+        <g stroke="var(--working)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M124 128 l3 3 5 -6"/><path d="M124 142 l3 3 5 -6"/><path class="frib-check" d="M124 156 l3 3 5 -6"/></g>
+        <rect class="frib-beam" x="116" y="114" width="56" height="3" fill="var(--frib)" opacity=".8" style="filter: drop-shadow(0 0 6px var(--frib));"/>
+      </g>
+      <path d="M130 116 C 138 120, 132 132, 124 136" stroke="var(--metal-dk)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="72" y="166" width="18" height="22" rx="4" fill="var(--metal-xdk)"/><rect x="100" y="166" width="18" height="22" rx="4" fill="var(--metal-xdk)"/>
+      <rect x="64" y="184" width="30" height="11" rx="3" fill="var(--frib)"/><rect x="96" y="184" width="30" height="11" rx="3" fill="var(--frib)"/>
+    </g>
+    <defs><linearGradient id="fribShade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+    <g class="zzz"><text x="136" y="34">z</text><text x="146" y="24">z</text><text x="156" y="14">Z</text></g>
+    <g class="charge"><rect x="140" y="6" width="28" height="14" rx="3" fill="none" stroke="var(--paused)" stroke-width="2"/><rect x="168" y="10" width="3" height="6" fill="var(--paused)"/><rect class="lvl" x="143" y="9" width="0" height="8"/></g>
+    <g class="alert"><circle cx="160" cy="18" r="13" fill="var(--blocked)"/><text x="160" y="25" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="19" fill="#fff">!</text></g>
+  </svg>
+</template>
+
+<script>
+const CREW = [
+  { id: "gurb", name: "GURB", role: "Story writer",  quips: { working: "Ooh, plot twist incoming…", idle: "Dreaming in dialogue.", paused: "Recharging the imagination.", blocked: "Need a human hunch!" } },
+  { id: "girb", name: "GIRB", role: "Story QA",      quips: { working: "Reading. Judging. Quietly.", idle: "…", paused: "Power nap. Don't make it weird.", blocked: "Waiting. Thrilling." } },
+  { id: "frob", name: "FROB", role: "Game dev",      quips: { working: "Compiling something AWESOME!", idle: "Tinkering in sleep mode.", paused: "Cooling the cores!", blocked: "Hold up — this spec looks off!" } },
+  { id: "frib", name: "FRIB", role: "Code QA",       quips: { working: "Inspecting. Every. Line.", idle: "Standing by. Vigilant.", paused: "Resuming shortly. Precisely.", blocked: "Not approving that." } },
+];
+const STATE_LABEL = { working: "Working", idle: "Idle", paused: "Paused", blocked: "Needs you" };
+
+const crewEl = document.getElementById("crew");
+for (const c of CREW) {
+  const card = document.createElement("article");
+  card.className = "bot " + c.id;
+  card.dataset.state = "idle";
+  card.innerHTML = `
+    <div class="top"><div><div class="name">${c.name}</div><div class="role">${c.role}</div></div><span class="badge idle">Idle</span></div>
+    <div class="stage"><div class="floor"></div></div>
+    <div class="task"><span class="label">Current task</span><span class="t">—</span></div>
+    <div class="quip"></div>
+    <div class="meta"><span class="since"></span><span class="note"></span></div>`;
+  card.querySelector(".stage").appendChild(document.getElementById("art-" + c.id).content.cloneNode(true));
+  crewEl.appendChild(card);
+  c.el = card;
+}
+
+function ago(iso) {
+  if (!iso) return "";
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  if (s < 86400) return Math.floor(s / 3600) + "h ago";
+  return Math.floor(s / 86400) + "d ago";
+}
+function esc(t) { return String(t ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
+
+let data = null;
+function render() {
+  if (!data) return;
+  for (const c of CREW) {
+    const a = (data.agents || {})[c.id] || {};
+    const st = STATE_LABEL[a.state] ? a.state : "idle";
+    c.el.dataset.state = st;
+    const b = c.el.querySelector(".badge");
+    b.className = "badge " + st; b.textContent = STATE_LABEL[st];
+    c.el.querySelector(".t").textContent = a.task || (st === "idle" ? "Nothing assigned" : "—");
+    c.el.querySelector(".quip").textContent = a.quip || c.quips[st];
+    c.el.querySelector(".since").textContent = a.since ? (STATE_LABEL[st] + " since " + ago(a.since)) : "";
+    c.el.querySelector(".note").textContent = a.note || "";
+  }
+  const w = document.getElementById("waiting");
+  const items = data.waiting_on_you || [];
+  w.innerHTML = items.length ? items.map(i => `<li><span>${esc(i)}</span></li>`).join("") : `<li class="empty">Nothing right now.</li>`;
+  const l = document.getElementById("log");
+  const log = (data.log || []).slice(0, 14);
+  l.innerHTML = log.length ? log.map(e => `<li><span class="when">${esc(ago(e.at))}</span><span>${e.who ? `<span class="who">${esc(e.who)}</span> · ` : ""}${esc(e.text)}</span></li>`).join("") : `<li class="empty">No transmissions yet.</li>`;
+  const up = document.getElementById("uplink");
+  const age = (Date.now() - new Date(data.updated).getTime()) / 3600000;
+  const coordinator = data.coordinator || "online";
+  up.className = "uplink" + (age > 6 ? " stale" : "");
+  document.getElementById("uplinkText").textContent = age > 6 ? "Uplink quiet" : (coordinator === "paused" ? "Crew paused (usage limit)" : "Uplink live");
+  document.getElementById("updated").textContent = "Last transmission " + ago(data.updated);
+}
+
+async function load() {
+  const err = document.getElementById("err");
+  try {
+    const r = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+    err.hidden = true;
+    render();
+  } catch (e) {
+    document.getElementById("uplink").className = "uplink offline";
+    document.getElementById("uplinkText").textContent = "No signal";
+    err.hidden = false; err.textContent = "Couldn't read status.json (" + e.message + "). Retrying…";
+  }
+}
+load();
+setInterval(load, 60000);
+setInterval(render, 15000);
+</script>
+</body>
+</html>
