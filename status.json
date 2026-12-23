@@ -22,12 +22,12 @@
       "task": "",
       "since": "2026-12-23T04:49:04Z"
     },
-    "glorb": {
+    "pixie": {
       "since": "2026-12-23T05:06:33Z",
       "state": "idle",
       "task": ""
     },
-    "zorb": {
+    "dj": {
       "since": "2026-12-23T05:06:33Z",
       "state": "idle",
       "task": ""
@@ -50,13 +50,13 @@
     },
     {
       "at": "2026-12-23T05:06:33Z",
-      "who": "Zorb",
-      "text": "Zorb joined the crew (sound designer)."
+      "who": "DJ",
+      "text": "DJ joined the crew (sound designer)."
     },
     {
       "at": "2026-12-23T05:06:33Z",
-      "who": "Glorb",
-      "text": "Glorb joined the crew (image artist)."
+      "who": "Pixie",
+      "text": "Pixie joined the crew (image artist)."
     },
     {
       "at": "2026-12-23T05:04:36Z",
