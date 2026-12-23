@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T21:29:24Z",
+  "updated": "2026-12-23T21:36:44Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Life pass B submitted",
-      "since": "2026-12-23T21:29:24Z"
+      "state": "working",
+      "task": "Life pass B round 2",
+      "since": "2026-12-23T21:36:44Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing life pass B (round 1)",
-      "since": "2026-12-23T21:29:24Z"
+      "state": "idle",
+      "task": "Life pass B r1: changes requested",
+      "since": "2026-12-23T21:36:44Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T21:36:44Z",
+      "who": "Frib",
+      "text": "Frib: life_pass_b r1 CHANGES REQUESTED (title leak in tests)"
+    },
     {
       "at": "2026-12-23T21:29:24Z",
       "who": "Frob",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T05:09:53Z",
       "who": "Frib",
       "text": "Started reviewing menus (round 1)."
-    },
-    {
-      "at": "2026-12-23T05:09:53Z",
-      "who": "Frob",
-      "text": "Finished the menu system (title, pause, settings). Pushed back on 2 spec points."
     }
   ],
   "progress": {
