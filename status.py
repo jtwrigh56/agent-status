@@ -7,7 +7,7 @@
   status.py coordinator <online|paused>
   status.py push [file]                       # upload status.json (or another file) to GitHub via Composio
 
-Agents: gurb, girb, frob, frib, glorb, zorb.
+Agents: gurb, girb, frob, frib, pixie, dj.
 """
 import json, os, subprocess, sys, base64
 from datetime import datetime, timezone
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "status.json")
 CONF = os.path.join(HERE, "publish.json")   # {"owner": "...", "repo": "...", "branch": "main"}
 COMPOSIO = os.environ.get("COMPOSIO", os.path.expanduser("~/.local/bin/composio"))
-AGENTS = {"gurb": "Gurb", "girb": "Girb", "frob": "Frob", "frib": "Frib", "glorb": "Glorb", "zorb": "Zorb"}
+AGENTS = {"gurb": "Gurb", "girb": "Girb", "frob": "Frob", "frib": "Frib", "pixie": "Pixie", "dj": "DJ"}
 STATES = {"working", "idle", "paused", "blocked"}
 LOG_KEEP = 40
 
