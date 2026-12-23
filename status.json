@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T20:31:20Z",
+  "updated": "2026-12-23T20:46:06Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T19:23:33Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Life pass part A: ambient engine, sounds, idle nudges",
-      "since": "2026-12-23T20:15:22Z"
+      "state": "idle",
+      "task": "Life pass A submitted",
+      "since": "2026-12-23T20:46:06Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "images_2 approved",
-      "since": "2026-12-23T20:15:22Z"
+      "state": "working",
+      "task": "Reviewing life pass A (round 1)",
+      "since": "2026-12-23T20:46:06Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:46:06Z",
+      "who": "Frob",
+      "text": "Frob submitted life pass part A"
+    },
     {
       "at": "2026-12-23T20:31:20Z",
       "who": null,
@@ -235,11 +240,6 @@
       "at": "2026-12-23T04:49:04Z",
       "who": "Frob",
       "text": "Started the menus unit."
-    },
-    {
-      "at": "2026-12-23T04:49:04Z",
-      "who": "Frib",
-      "text": "Approved sound_pack (round 1). Sound effects are in."
     }
   ],
   "progress": {
