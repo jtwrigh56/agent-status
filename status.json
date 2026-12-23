@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T08:52:15Z",
+  "updated": "2026-12-23T09:04:08Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T04:49:04Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Menus round 2: isolating settings from tests",
-      "since": "2026-12-23T08:52:15Z"
-    },
-    "frib": {
       "state": "idle",
       "task": "",
-      "since": "2026-12-23T08:52:15Z"
+      "since": "2026-12-23T09:04:08Z"
+    },
+    "frib": {
+      "state": "working",
+      "task": "Reviewing menus (round 2)",
+      "since": "2026-12-23T09:04:08Z"
     },
     "pixie": {
       "since": "2026-12-23T05:06:33Z",
@@ -43,6 +43,11 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T09:04:08Z",
+      "who": "Frob",
+      "text": "Menus round 2 done: tests can't see your settings file."
+    },
     {
       "at": "2026-12-23T08:52:15Z",
       "who": "Frob",
