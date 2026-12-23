@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:00:06Z",
+  "updated": "2026-12-23T05:04:36Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -33,6 +33,11 @@
     "Playtest notes in docs/playtest/"
   ],
   "log": [
+    {
+      "at": "2026-12-23T05:04:36Z",
+      "who": "Claude",
+      "text": "15 images ready for picking."
+    },
     {
       "at": "2026-12-23T05:00:06Z",
       "who": "Claude",
