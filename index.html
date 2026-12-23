@@ -116,53 +116,106 @@
   .err { color: var(--blocked); font-size: 12px; margin-top: 8px; }
   footer { margin-top: 28px; color: var(--dim); font-size: 11px; text-align: center; letter-spacing: .08em; }
 
+  /* ---------- the office ---------- */
+  .office-panel { margin-bottom: 22px; }
+  .office-panel h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .office-panel h2 small { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .08em; color: var(--dim); text-transform: none; }
+  .office-scroll { overflow-x: auto; overflow-y: hidden; border-radius: 14px; -webkit-overflow-scrolling: touch; }
+  .office { position: relative; min-width: 620px; aspect-ratio: 1000 / 600; border-radius: 14px; overflow: hidden; background: #0c1226; }
+  .office .plan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .rl { font-family: Orbitron, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .18em; fill: rgba(223, 232, 255, .38); }
+  .rl.sm { font-size: 9px; letter-spacing: .12em; fill: rgba(223, 232, 255, .3); }
+  .mon { fill: #0b1122; stroke: #2a3760; stroke-width: 2; transition: fill .6s; }
+  [data-desk].on .mon { fill: color-mix(in srgb, var(--c) 70%, #0b1122); filter: drop-shadow(0 0 6px var(--c)); }
+  [data-desk].on .mon-line { opacity: 1; }
+  .mon-line { stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0; }
+  [data-desk].on .mon-line { animation: typeline 1.4s steps(4) infinite; }
+  .dk-gurb { --c: var(--gurb); } .dk-girb { --c: var(--girb); } .dk-frob { --c: var(--frob); } .dk-frib { --c: var(--frib); } .dk-pixie { --c: var(--pixie); } .dk-dj { --c: var(--dj); }
+  .led { animation: blink 1.1s steps(2) infinite; }
+  .led:nth-child(2n) { animation-delay: .35s; } .led:nth-child(3n) { animation-delay: .7s; }
+  .spin { transform-box: fill-box; transform-origin: center; }
+  [data-desk].on .spin { animation: spin 1.8s linear infinite; }
+  .steam path { animation: steam 3s ease-in-out infinite; opacity: 0; }
+  .steam path:nth-child(2) { animation-delay: 1.5s; }
+  .water { animation: water 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .hotline-screen { animation: blink 2.6s ease-in-out infinite; }
+
+  .ob { position: absolute; width: 7.6%; aspect-ratio: 190 / 210; transform: translate(-50%, -100%); cursor: pointer; --c: var(--frob); }
+  .ob.gurb { --c: var(--gurb); } .ob.girb { --c: var(--girb); } .ob.frob { --c: var(--frob); } .ob.frib { --c: var(--frib); } .ob.pixie { --c: var(--pixie); } .ob.dj { --c: var(--dj); }
+  .ob::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -3%; height: 9%; border-radius: 50%; background: rgba(0, 0, 0, .45); z-index: -1; }
+  .ob .wad { width: 100%; height: 100%; transform-origin: 50% 100%; }
+  .ob .art { width: 100%; height: 100%; transition: transform .2s; }
+  .ob svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .ob.walking .wad { animation: waddle .32s ease-in-out infinite alternate; }
+  .ob .tag {
+    position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 3px;
+    font-family: Orbitron, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .12em;
+    color: var(--c); white-space: nowrap; text-shadow: 0 1px 2px #000; pointer-events: none;
+  }
+  .ob .bub {
+    position: absolute; left: 50%; bottom: 104%; transform: translate(-50%, 6px) scale(.85);
+    background: #f4f6ff; color: #141a2e; font-size: 11px; line-height: 1.3; font-weight: 600;
+    padding: 5px 9px; border-radius: 12px; white-space: nowrap; max-width: 220px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .4), 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent);
+    opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 2;
+  }
+  .ob .bub::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: #f4f6ff; }
+  .ob .bub.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .ob:hover .tag, .ob:focus-visible .tag { text-decoration: underline; }
+  .ob:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: 8px; }
+  .bot.flash { animation: flash 1.2s ease-out 1; }
+  @keyframes waddle { from { transform: rotate(-5deg); } to { transform: rotate(5deg) translateY(-4%); } }
+  @keyframes typeline { 0% { stroke-dasharray: 0 40; } 100% { stroke-dasharray: 26 40; } }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-14px); } }
+  @keyframes water { 50% { transform: scaleY(.75); } }
+  @keyframes flash { 0% { box-shadow: 0 0 0 3px var(--c), 0 0 40px var(--c); } 100% { box-shadow: none; } }
   /* ---------- robot animation ---------- */
   .eye-closed { display: none; }
-  .bot[data-state="idle"] .eye-open, .bot[data-state="paused"] .eye-open { display: none; }
-  .bot[data-state="idle"] .eye-closed, .bot[data-state="paused"] .eye-closed { display: inline; }
+  :is(.bot,.ob)[data-state="idle"] .eye-open, :is(.bot,.ob)[data-state="paused"] .eye-open { display: none; }
+  :is(.bot,.ob)[data-state="idle"] .eye-closed, :is(.bot,.ob)[data-state="paused"] .eye-closed { display: inline; }
   .glow { filter: drop-shadow(0 0 4px var(--c)); }
-  .bot[data-state="idle"] .glow, .bot[data-state="paused"] .glow { filter: none; opacity: .5; }
-  .bot[data-state="idle"] svg, .bot[data-state="paused"] svg { filter: saturate(.45) brightness(.82); }
+  :is(.bot,.ob)[data-state="idle"] .glow, :is(.bot,.ob)[data-state="paused"] .glow { filter: none; opacity: .5; }
+  :is(.bot,.ob)[data-state="idle"] svg, :is(.bot,.ob)[data-state="paused"] svg { filter: saturate(.45) brightness(.82); }
 
-  .bot[data-state="working"] .body-bob { animation: bob 1.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
-  .bot[data-state="idle"] .body-bob { animation: breathe 4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
-  .bot[data-state="working"] .antenna-light { animation: blink .7s steps(2) infinite; }
+  :is(.bot,.ob)[data-state="working"] .body-bob { animation: bob 1.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="idle"] .body-bob { animation: breathe 4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .antenna-light { animation: blink .7s steps(2) infinite; }
   .antenna-light { fill: var(--c); }
-  .bot[data-state="idle"] .antenna-light { fill: var(--metal-xdk); }
+  :is(.bot,.ob)[data-state="idle"] .antenna-light { fill: var(--metal-xdk); }
 
   /* Gurb: scribbling quill */
-  .bot[data-state="working"] .gurb-arm { animation: scribble .45s ease-in-out infinite alternate; transform-origin: 30% 10%; transform-box: fill-box; }
-  .bot[data-state="working"] .gurb-head { animation: tilt 2.4s ease-in-out infinite; transform-origin: 50% 90%; transform-box: fill-box; }
-  .bot[data-state="working"] .gurb-page line { animation: write 1.8s linear infinite; stroke-dasharray: 60; }
+  :is(.bot,.ob)[data-state="working"] .gurb-arm { animation: scribble .45s ease-in-out infinite alternate; transform-origin: 30% 10%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .gurb-head { animation: tilt 2.4s ease-in-out infinite; transform-origin: 50% 90%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .gurb-page line { animation: write 1.8s linear infinite; stroke-dasharray: 60; }
   /* Girb: scanning visor */
-  .bot[data-state="working"] .girb-scan { animation: scan 2.2s ease-in-out infinite alternate; }
-  .bot[data-state="working"] .girb-brow { animation: brow 5s ease-in-out infinite; transform-origin: 0 50%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .girb-scan { animation: scan 2.2s ease-in-out infinite alternate; }
+  :is(.bot,.ob)[data-state="working"] .girb-brow { animation: brow 5s ease-in-out infinite; transform-origin: 0 50%; transform-box: fill-box; }
   /* Frob: spinning gear + hammering wrench */
-  .bot[data-state="working"] .frob-gear { animation: spin 2.4s linear infinite; transform-origin: center; transform-box: fill-box; }
-  .bot[data-state="working"] .frob-arm { animation: hammer .5s ease-in-out infinite alternate; transform-origin: 15% 15%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .frob-gear { animation: spin 2.4s linear infinite; transform-origin: center; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .frob-arm { animation: hammer .5s ease-in-out infinite alternate; transform-origin: 15% 15%; transform-box: fill-box; }
   /* Frib: scanner beam */
   .frib-beam { opacity: 0; }
-  .bot[data-state="working"] .frib-beam { opacity: 1; animation: beam 1.8s ease-in-out infinite alternate; }
-  .bot[data-state="working"] .frib-check { animation: tick 1.8s ease-in-out infinite; }
+  :is(.bot,.ob)[data-state="working"] .frib-beam { opacity: 1; animation: beam 1.8s ease-in-out infinite alternate; }
+  :is(.bot,.ob)[data-state="working"] .frib-check { animation: tick 1.8s ease-in-out infinite; }
 
   /* Pixie: painting brush + shifting palette */
-  .bot[data-state="working"] .pixie-arm { animation: paint .6s ease-in-out infinite alternate; transform-origin: 20% 90%; transform-box: fill-box; }
-  .bot[data-state="working"] .pixie-canvas circle { animation: blink 1.4s infinite; }
-  .bot[data-state="working"] .pixie-canvas circle:nth-child(2) { animation-delay: .4s; } .bot[data-state="working"] .pixie-canvas circle:nth-child(3) { animation-delay: .8s; }
+  :is(.bot,.ob)[data-state="working"] .pixie-arm { animation: paint .6s ease-in-out infinite alternate; transform-origin: 20% 90%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .pixie-canvas circle { animation: blink 1.4s infinite; }
+  :is(.bot,.ob)[data-state="working"] .pixie-canvas circle:nth-child(2) { animation-delay: .4s; } :is(.bot,.ob)[data-state="working"] .pixie-canvas circle:nth-child(3) { animation-delay: .8s; }
   /* DJ: pulsing sound waves + head nod */
   .dj-wave { opacity: .15; }
-  .bot[data-state="working"] .dj-wave { animation: wave 1s ease-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
-  .bot[data-state="working"] .dj-wave:nth-of-type(2) { animation-delay: .33s; } .bot[data-state="working"] .dj-wave:nth-of-type(3) { animation-delay: .66s; }
-  .bot[data-state="working"] .dj-head { animation: nod .5s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
-  .bot[data-state="working"] .dj-eq rect { animation: eq .4s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
-  .bot[data-state="working"] .dj-eq rect:nth-child(2) { animation-delay: .15s; } .bot[data-state="working"] .dj-eq rect:nth-child(3) { animation-delay: .3s; } .bot[data-state="working"] .dj-eq rect:nth-child(4) { animation-delay: .1s; }
+  :is(.bot,.ob)[data-state="working"] .dj-wave { animation: wave 1s ease-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .dj-wave:nth-of-type(2) { animation-delay: .33s; } :is(.bot,.ob)[data-state="working"] .dj-wave:nth-of-type(3) { animation-delay: .66s; }
+  :is(.bot,.ob)[data-state="working"] .dj-head { animation: nod .5s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .dj-eq rect { animation: eq .4s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  :is(.bot,.ob)[data-state="working"] .dj-eq rect:nth-child(2) { animation-delay: .15s; } :is(.bot,.ob)[data-state="working"] .dj-eq rect:nth-child(3) { animation-delay: .3s; } :is(.bot,.ob)[data-state="working"] .dj-eq rect:nth-child(4) { animation-delay: .1s; }
   .zzz { display: none; font-family: Orbitron, sans-serif; fill: var(--dim); font-size: 16px; font-weight: 700; }
-  .bot[data-state="idle"] .zzz { display: inline; }
+  :is(.bot,.ob)[data-state="idle"] .zzz { display: inline; }
   .zzz text { animation: zzz 3s ease-in-out infinite; opacity: 0; }
   .zzz text:nth-child(2) { animation-delay: 1s; } .zzz text:nth-child(3) { animation-delay: 2s; }
-  .charge { display: none; } .bot[data-state="paused"] .charge { display: inline; }
+  .charge { display: none; } :is(.bot,.ob)[data-state="paused"] .charge { display: inline; }
   .charge rect.lvl { animation: charge 2s steps(4) infinite; fill: var(--paused); }
-  .alert { display: none; } .bot[data-state="blocked"] .alert { display: inline; animation: blink 1s infinite; }
+  .alert { display: none; } :is(.bot,.ob)[data-state="blocked"] .alert { display: inline; animation: blink 1s infinite; }
 
   @keyframes blink { 50% { opacity: .25; } }
   @keyframes bob { 50% { transform: translateY(-5px); } }
@@ -194,6 +247,188 @@
     </div>
     <div class="uplink" id="uplink"><span class="dot"></span><b id="uplinkText">Connecting…</b><br><span id="updated">—</span></div>
   </header>
+
+  <section class="panel office-panel">
+    <h2>The office <small>Tap a robot to find its card</small></h2>
+    <div class="office-scroll">
+      <div class="office" id="office">
+        <svg class="plan" viewBox="0 0 1000 600" aria-hidden="true">
+          <defs>
+            <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#111a33"/><path d="M40 0H0V40" fill="none" stroke="rgba(140,170,255,.07)"/></pattern>
+            <pattern id="plank" width="80" height="18" patternUnits="userSpaceOnUse"><rect width="80" height="18" fill="#1f1a2e"/><path d="M0 18H80M40 0V18" stroke="rgba(255,190,130,.08)"/></pattern>
+            <pattern id="foam" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#19152c"/><path d="M0 11l5.5-5.5 5.5 5.5 5.5-5.5 5.5 5.5M0 22l5.5-5.5 5.5 5.5 5.5-5.5 5.5 5.5" stroke="rgba(255,216,77,.1)" fill="none"/></pattern>
+            <pattern id="check" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#1c1830"/><rect width="20" height="20" fill="#221d3a"/><rect x="20" y="20" width="20" height="20" fill="#221d3a"/></pattern>
+            <radialGradient id="ringGlow"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="canvasArt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6bd6"/><stop offset=".5" stop-color="#8f7bff"/><stop offset="1" stop-color="#2ee6d6"/></linearGradient>
+          </defs>
+
+          <!-- floors -->
+          <rect width="1000" height="600" fill="url(#tile)"/>
+          <rect x="0" y="0" width="330" height="250" fill="url(#plank)"/>
+          <rect x="0" y="0" width="330" height="250" fill="var(--gurb)" opacity=".05"/>
+          <rect x="330" y="0" width="370" height="250" fill="var(--frob)" opacity=".05"/>
+          <rect x="700" y="0" width="300" height="250" fill="#1c1430"/>
+          <rect x="700" y="0" width="300" height="250" fill="var(--pixie)" opacity=".06"/>
+          <rect x="0" y="250" width="1000" height="80" fill="#0e1428"/>
+          <path d="M20 290H980" stroke="rgba(140,170,255,.12)" stroke-width="2" stroke-dasharray="14 12"/>
+          <rect x="0" y="330" width="260" height="270" fill="url(#foam)"/>
+          <rect x="260" y="330" width="400" height="270" fill="url(#check)"/>
+          <rect x="260" y="330" width="400" height="270" fill="var(--gurb)" opacity=".04"/>
+          <rect x="660" y="330" width="340" height="270" fill="var(--paused)" opacity=".04"/>
+
+          <!-- rugs -->
+          <ellipse cx="165" cy="200" rx="70" ry="20" fill="var(--gurb)" opacity=".13"/>
+          <ellipse cx="520" cy="205" rx="120" ry="22" fill="var(--frob)" opacity=".1"/>
+          <circle cx="760" cy="200" r="10" fill="var(--pixie)" opacity=".25"/><circle cx="790" cy="225" r="6" fill="#2ee6d6" opacity=".3"/><circle cx="950" cy="230" r="8" fill="#ffd84d" opacity=".25"/><circle cx="730" cy="150" r="5" fill="#8f7bff" opacity=".35"/>
+          <ellipse cx="460" cy="470" rx="80" ry="34" fill="var(--gurb)" opacity=".1"/>
+
+          <!-- ===== writers' room ===== -->
+          <text class="rl" x="14" y="238">WRITERS' ROOM</text>
+          <g>
+            <rect x="14" y="14" width="112" height="44" rx="4" fill="#3b2a22"/>
+            <rect x="20" y="20" width="9" height="32" fill="#ff9f43"/><rect x="31" y="24" width="8" height="28" fill="#2ee6d6"/><rect x="41" y="20" width="10" height="32" fill="#ff6bd6"/><rect x="53" y="26" width="7" height="26" fill="#ffd84d"/><rect x="62" y="20" width="9" height="32" fill="#b18cff"/><rect x="74" y="22" width="8" height="30" fill="#ff5a5a"/><rect x="88" y="34" width="30" height="7" rx="2" fill="#c9d3ea" transform="rotate(-12 103 37)"/>
+          </g>
+          <g>
+            <rect x="160" y="14" width="150" height="40" rx="4" fill="#e9eeff" opacity=".9"/>
+            <path d="M170 26 q10 -6 20 0 t20 0 M170 40 h40 M222 24 l14 14 M236 24 l-14 14 M250 30 h46 M250 42 h30" stroke="var(--gurb)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="290" cy="40" r="5" fill="none" stroke="var(--girb)" stroke-width="2.5"/>
+          </g>
+          <g data-desk="gurb" class="dk-gurb">
+            <rect x="55" y="128" width="84" height="30" rx="5" fill="#5a4233"/>
+            <rect class="mon" x="77" y="104" width="40" height="26" rx="3"/>
+            <path class="mon-line" d="M84 112h26 M84 120h20"/>
+            <rect x="60" y="134" width="12" height="15" rx="2" fill="#ece2c8" transform="rotate(-8 66 141)"/>
+          </g>
+          <g data-desk="girb" class="dk-girb">
+            <rect x="198" y="128" width="84" height="30" rx="5" fill="#5a4233"/>
+            <rect class="mon" x="220" y="104" width="40" height="26" rx="3"/>
+            <path class="mon-line" d="M227 112h26 M227 120h20"/>
+            <circle cx="268" cy="141" r="6" fill="#c9d3ea"/><circle cx="268" cy="141" r="3" fill="#6b4a2e"/>
+          </g>
+          <g><rect x="296" y="200" width="22" height="20" rx="4" fill="#8a5a3c"/><circle cx="301" cy="194" r="10" fill="#3fbf7f"/><circle cx="313" cy="190" r="9" fill="#35a86e"/><circle cx="307" cy="182" r="8" fill="#4fd18f"/></g>
+
+          <!-- ===== dev lab ===== -->
+          <text class="rl" x="344" y="238">DEV LAB</text>
+          <g>
+            <rect x="648" y="16" width="40" height="112" rx="4" fill="#161e3a" stroke="#2a3760" stroke-width="2"/>
+            <g><circle class="led" cx="658" cy="30" r="3" fill="#39ff9f"/><circle class="led" cx="668" cy="30" r="3" fill="#39ff9f"/><circle class="led" cx="658" cy="52" r="3" fill="#b18cff"/><circle class="led" cx="678" cy="52" r="3" fill="#39ff9f"/><circle class="led" cx="668" cy="74" r="3" fill="#ff5a5a"/><circle class="led" cx="658" cy="96" r="3" fill="#39ff9f"/><circle class="led" cx="678" cy="96" r="3" fill="#b18cff"/><circle class="led" cx="668" cy="116" r="3" fill="#39ff9f"/></g>
+            <path d="M652 40h32M652 62h32M652 84h32M652 106h32" stroke="#2a3760" stroke-width="2"/>
+          </g>
+          <path d="M648 120 C 600 140, 600 100, 560 128" stroke="#2a3760" stroke-width="3" fill="none"/>
+          <g>
+            <rect x="350" y="16" width="120" height="40" rx="4" fill="#0b1122" stroke="#2a3760" stroke-width="2"/>
+            <path d="M360 28h30M366 36h44" stroke="var(--frob)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+            <path d="M420 28h40" stroke="var(--frib)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+            <text class="rl sm" x="410" y="50" text-anchor="middle">BUILD ✓</text>
+          </g>
+          <g data-desk="frob" class="dk-frob">
+            <rect x="380" y="128" width="100" height="30" rx="5" fill="#2b3557"/>
+            <rect class="mon" x="390" y="102" width="38" height="26" rx="3"/><rect class="mon" x="434" y="102" width="38" height="26" rx="3"/>
+            <path class="mon-line" d="M396 110h26 M440 110h26 M440 118h18"/>
+            <circle class="spin" cx="470" cy="146" r="7" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="4 3"/>
+          </g>
+          <g data-desk="frib" class="dk-frib">
+            <rect x="560" y="128" width="100" height="30" rx="5" fill="#2b3557"/>
+            <rect class="mon" x="570" y="102" width="38" height="26" rx="3"/><rect class="mon" x="614" y="102" width="38" height="26" rx="3"/>
+            <path class="mon-line" d="M576 110h26 M620 110h26 M620 118h18"/>
+            <rect x="566" y="134" width="14" height="18" rx="2" fill="#e9eeff"/><path d="M569 143l3 3 5-6" stroke="#39ff9f" stroke-width="2" fill="none"/>
+          </g>
+
+          <!-- ===== art studio ===== -->
+          <text class="rl" x="714" y="238">ART STUDIO</text>
+          <g>
+            <circle cx="752" cy="62" r="30" fill="url(#ringGlow)"/>
+            <circle cx="752" cy="62" r="22" fill="none" stroke="#f4f6ff" stroke-width="5"/>
+            <path d="M752 84v40M740 128l12-4 12 4" stroke="#8a96b5" stroke-width="3" fill="none"/>
+          </g>
+          <g>
+            <path d="M908 130l22-110M952 130l-22-110M930 20v118" stroke="#a87a55" stroke-width="4" stroke-linecap="round"/>
+            <rect x="900" y="34" width="60" height="54" rx="2" fill="url(#canvasArt)" stroke="#f4f6ff" stroke-width="3"/>
+            <path d="M910 76 q14 -24 26 -6 t18 -10" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+          </g>
+          <g data-desk="pixie" class="dk-pixie">
+            <rect x="800" y="128" width="96" height="30" rx="8" fill="#5b3d8a"/>
+            <rect class="mon" x="826" y="102" width="44" height="28" rx="4"/>
+            <path class="mon-line" d="M833 111h30 M833 120h22"/>
+            <ellipse cx="814" cy="142" rx="10" ry="7" fill="#e9d2b5"/><circle cx="810" cy="140" r="2" fill="#ff6bd6"/><circle cx="816" cy="139" r="2" fill="#2ee6d6"/><circle cx="819" cy="144" r="2" fill="#ffd84d"/>
+          </g>
+          <g><rect x="972" y="196" width="18" height="24" rx="4" fill="#ff6bd6" opacity=".7"/><path d="M981 196v-14" stroke="#3fbf7f" stroke-width="3"/><circle cx="981" cy="180" r="6" fill="#ffd84d"/></g>
+
+          <!-- ===== hallway ===== -->
+          <g>
+            <rect x="642" y="314" width="36" height="16" rx="4" fill="#c9d3ea"/>
+            <rect x="648" y="318" width="24" height="7" rx="3" fill="#5fd3ff" opacity=".8"/>
+            <path class="water" d="M660 318 q-4 -12 -10 -12" stroke="#8fe3ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="656" y="324" width="8" height="6" fill="#8a96b5"/>
+          </g>
+          <text class="rl sm" x="660" y="270" text-anchor="middle">WATER</text>
+          <g><rect x="10" y="296" width="20" height="22" rx="4" fill="#8a5a3c"/><circle cx="20" cy="288" r="12" fill="#3fbf7f"/><circle cx="12" cy="280" r="8" fill="#4fd18f"/></g>
+          <g><rect x="970" y="296" width="20" height="22" rx="4" fill="#8a5a3c"/><circle cx="980" cy="288" r="12" fill="#35a86e"/><circle cx="988" cy="280" r="8" fill="#4fd18f"/></g>
+
+          <!-- ===== sound booth ===== -->
+          <text class="rl" x="14" y="588">SOUND BOOTH</text>
+          <g><rect x="14" y="350" width="30" height="50" rx="5" fill="#141a30" stroke="#2a3760" stroke-width="2"/><circle cx="29" cy="365" r="7" fill="#2a3760"/><circle cx="29" cy="386" r="10" fill="#2a3760"/><circle cx="29" cy="386" r="4" fill="var(--dj)" opacity=".6"/></g>
+          <g><rect x="216" y="350" width="30" height="50" rx="5" fill="#141a30" stroke="#2a3760" stroke-width="2"/><circle cx="231" cy="365" r="7" fill="#2a3760"/><circle cx="231" cy="386" r="10" fill="#2a3760"/><circle cx="231" cy="386" r="4" fill="var(--dj)" opacity=".6"/></g>
+          <g data-desk="dj" class="dk-dj">
+            <rect x="62" y="430" width="140" height="40" rx="6" fill="#2b2140"/>
+            <circle cx="92" cy="450" r="14" fill="#0b1122"/><g class="spin"><circle cx="92" cy="450" r="12" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="8 6"/></g>
+            <circle cx="172" cy="450" r="14" fill="#0b1122"/><g class="spin"><circle cx="172" cy="450" r="12" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="8 6"/></g>
+            <rect class="mon" x="114" y="438" width="36" height="24" rx="3"/>
+            <path class="mon-line" d="M120 446h24 M120 454h16"/>
+          </g>
+          <text x="128" y="410" font-size="26" fill="var(--dj)" opacity=".55" text-anchor="middle">♪ ♫</text>
+
+          <!-- ===== break room ===== -->
+          <text class="rl" x="646" y="588" text-anchor="end">BREAK ROOM</text>
+          <g>
+            <rect x="276" y="342" width="40" height="48" rx="5" fill="#c9d3ea"/><rect x="284" y="352" width="24" height="12" rx="2" fill="#0b1122"/><circle cx="296" cy="358" r="2.5" fill="#39ff9f"/><rect x="288" y="372" width="16" height="14" rx="2" fill="#6b4a2e"/>
+            <g class="steam"><path d="M292 340 q-4 -6 0 -12" stroke="#dfe8ff" stroke-width="2" fill="none"/><path d="M300 340 q4 -6 0 -12" stroke="#dfe8ff" stroke-width="2" fill="none"/></g>
+          </g>
+          <rect x="326" y="340" width="40" height="62" rx="6" fill="#dfe8ff"/><path d="M326 362h40M358 348v8M358 370v14" stroke="#8a96b5" stroke-width="2"/>
+          <g>
+            <rect x="584" y="340" width="60" height="78" rx="6" fill="#ff5a8a"/>
+            <rect x="590" y="346" width="36" height="58" rx="3" fill="#0b1122"/>
+            <g><rect x="594" y="350" width="8" height="10" rx="2" fill="#ffd84d"/><rect x="606" y="350" width="8" height="10" rx="2" fill="#2ee6d6"/><rect x="594" y="366" width="8" height="10" rx="2" fill="#ff9f43"/><rect x="606" y="366" width="8" height="10" rx="2" fill="#b18cff"/><rect x="594" y="382" width="8" height="10" rx="2" fill="#39ff9f"/><rect x="606" y="382" width="8" height="10" rx="2" fill="#ff6bd6"/></g>
+            <rect x="630" y="356" width="8" height="20" rx="2" fill="#0b1122"/>
+          </g>
+          <g>
+            <circle cx="460" cy="462" r="34" fill="#6b4a3a"/><circle cx="460" cy="462" r="28" fill="#7d5844"/>
+            <circle cx="452" cy="456" r="5" fill="#f4f6ff"/><circle cx="470" cy="468" r="5" fill="#f4f6ff"/><rect x="456" y="470" width="10" height="5" rx="2" fill="#ff9f43"/>
+            <circle cx="410" cy="462" r="11" fill="#3a4a7a"/><circle cx="510" cy="462" r="11" fill="#3a4a7a"/><circle cx="460" cy="416" r="11" fill="#3a4a7a"/>
+          </g>
+          <g transform="translate(-34 0)">
+            <rect x="322" y="548" width="214" height="44" rx="14" fill="#6a4aa0"/>
+            <rect x="314" y="540" width="20" height="52" rx="8" fill="#5b3d8a"/><rect x="524" y="540" width="20" height="52" rx="8" fill="#5b3d8a"/>
+            <rect x="338" y="552" width="58" height="22" rx="8" fill="#7d5dbb"/><rect x="400" y="552" width="58" height="22" rx="8" fill="#7d5dbb"/><rect x="462" y="552" width="58" height="22" rx="8" fill="#7d5dbb"/>
+            <rect x="350" y="556" width="16" height="12" rx="4" fill="#ffd84d" transform="rotate(-10 358 562)"/>
+          </g>
+          <g><rect x="610" y="500" width="22" height="24" rx="4" fill="#8a5a3c"/><circle cx="621" cy="492" r="12" fill="#3fbf7f"/><circle cx="612" cy="484" r="8" fill="#4fd18f"/><circle cx="630" cy="482" r="8" fill="#35a86e"/></g>
+          <g><circle cx="560" cy="356" r="13" fill="#f4f6ff"/><circle cx="560" cy="356" r="10" fill="#0b1122"/><path d="M560 349v7l5 3" stroke="#f4f6ff" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+
+          <!-- ===== human hotline ===== -->
+          <text class="rl" x="986" y="588" text-anchor="end">HUMAN HOTLINE</text>
+          <g>
+            <rect x="690" y="346" width="280" height="80" rx="8" fill="#0a1020" stroke="var(--paused)" stroke-width="2" class="hotline-screen"/>
+            <text class="rl" x="830" y="382" text-anchor="middle" style="fill: var(--paused); font-size: 15px;">ASK THE HUMAN</text>
+            <text class="rl sm" x="830" y="404" text-anchor="middle">please take a number</text>
+            <path d="M708 366 c0 -8 14 -8 14 0 v4 h-4 v-4 h-6 v4 h-4 z" fill="var(--paused)"/>
+          </g>
+          <g><rect x="700" y="440" width="10" height="34" rx="3" fill="#c9a24d"/><rect x="950" y="440" width="10" height="34" rx="3" fill="#c9a24d"/><path d="M710 446 Q 830 478 950 446" stroke="#ff4d6d" stroke-width="4" fill="none"/></g>
+          <g><rect x="954" y="520" width="34" height="18" rx="4" fill="#3a4a7a"/><rect x="954" y="548" width="34" height="18" rx="4" fill="#3a4a7a"/></g>
+
+          <!-- ===== walls (doors are gaps) ===== -->
+          <g stroke="#2c3a66" stroke-width="8" stroke-linecap="square" fill="none">
+            <rect x="4" y="4" width="992" height="592" rx="10"/>
+            <path d="M330 4V250 M700 4V250"/>
+            <path d="M4 250H133 M197 250H483 M547 250H818 M882 250H996"/>
+            <path d="M4 330H98 M162 330H428 M492 330H768 M832 330H996"/>
+            <path d="M260 330V596 M660 330V596"/>
+          </g>
+        </svg>
+        <div id="officeBots"></div>
+      </div>
+    </div>
+  </section>
 
   <section class="crew" id="crew"></section>
 
@@ -474,6 +709,7 @@ function render() {
   up.className = "uplink" + (age > 6 ? " stale" : "");
   document.getElementById("uplinkText").textContent = age > 6 ? "Uplink quiet" : (coordinator === "paused" ? "Crew paused (usage limit)" : "Uplink live");
   document.getElementById("updated").textContent = "Last transmission " + ago(data.updated);
+  officeSync();
 }
 
 async function load() {
@@ -490,6 +726,184 @@ async function load() {
     err.hidden = false; err.textContent = "Couldn't read status.json (" + e.message + "). Retrying…";
   }
 }
+// ============ the office: robots wander based on their status ============
+const REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HALL_Y = 290, SPEED = 150; // plan units per second
+const ROOMS = {
+  writers: { r: [0, 0, 330, 250], door: [165, 250] },
+  dev:     { r: [330, 0, 700, 250], door: [515, 250] },
+  art:     { r: [700, 0, 1000, 250], door: [850, 250] },
+  booth:   { r: [0, 330, 260, 600], door: [130, 330] },
+  brk:     { r: [260, 330, 660, 600], door: [460, 330] },
+  hotline: { r: [660, 330, 1000, 600], door: [800, 330] },
+};
+const DESK = { gurb: [97, 214], girb: [240, 214], frob: [430, 214], frib: [610, 214], pixie: [848, 214], dj: [132, 540] };
+const COUCH = [[333, 590], [395, 590], [457, 590], [410, 505], [510, 505], [460, 430]];
+const QUEUE = [[740, 520], [800, 520], [860, 520], [920, 520], [770, 575], [890, 575]];
+const SPOTS = [
+  { p: [660, 312], say: ["Hydrating 💧", "Glug glug.", "Fountain gossip?", "Cold one, nice."] },
+  { p: [300, 425], say: ["Coffee ☕", "Refuelling.", "Bean juice!", "Decaf? Never."] },
+  { p: [575, 440], say: ["Snack o'clock 🍪", "B4, please.", "It ate my coin."] },
+  { p: [346, 432], say: ["Checking the fridge…", "Who took my oil?"] },
+  { p: [560, 545], say: ["Just vibing.", "Nice table."] },
+  { p: [240, 302], say: ["Hallway stroll.", "Steps: 10,000."] },
+  { p: [900, 302], say: ["Stretching my servos.", "Ahh."] },
+  { p: [615, 225], say: ["Poking the servers…", "Blinky lights!"] },
+  { p: [205, 520], say: ["Testing the acoustics.", "Is this thing on?"] },
+  { p: [935, 214], say: ["Admiring the art.", "Very avant-garde."] },
+  { p: [165, 196], say: ["Pondering a plot.", "Hmm…"] },
+  { p: [752, 214], say: ["Ring light selfie ✨", "Lighting is everything."] },
+];
+const WORK_BREAK = [0, 1, 2];  // fountain, coffee, snacks
+const BLOCKED_SAY = ["Need a human!", "Ticket #1: you.", "Holding for the human…"];
+
+const officeBots = [];
+const botsEl = document.getElementById("officeBots");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+for (const c of CREW) {
+  const el = document.createElement("div");
+  el.className = "ob " + c.id;
+  el.dataset.state = "awake";
+  el.tabIndex = 0;
+  el.setAttribute("role", "button");
+  el.setAttribute("aria-label", c.name + ": show card");
+  el.innerHTML = `<div class="bub"></div><div class="wad"><div class="art"></div></div><div class="tag">${c.name}</div>`;
+  el.querySelector(".art").appendChild(document.getElementById("art-" + c.id).content.cloneNode(true));
+  const go = () => { c.el.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" }); c.el.classList.remove("flash"); void c.el.offsetWidth; c.el.classList.add("flash"); };
+  el.addEventListener("click", go);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  botsEl.appendChild(el);
+  officeBots.push({ c, id: c.id, el, art: el.querySelector(".art"), bub: el.querySelector(".bub"), pos: null, state: null, token: 0, claim: null });
+}
+
+function roomOf([x, y]) {
+  if (y >= 250 && y <= 330) return "hall";
+  for (const k in ROOMS) { const r = ROOMS[k].r; if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return k; }
+  return "hall";
+}
+function route(a, b) {
+  const ra = roomOf(a), rb = roomOf(b);
+  if (ra === rb) return [b];
+  const pts = [];
+  if (ra !== "hall") pts.push(ROOMS[ra].door);
+  pts.push([ra === "hall" ? a[0] : ROOMS[ra].door[0], HALL_Y]);
+  pts.push([rb === "hall" ? b[0] : ROOMS[rb].door[0], HALL_Y]);
+  if (rb !== "hall") pts.push(ROOMS[rb].door);
+  pts.push(b);
+  return pts;
+}
+function put(bot, p, secs) {
+  bot.el.style.transition = secs > 0 ? `left ${secs}s linear, top ${secs}s linear` : "none";
+  bot.el.style.left = (p[0] / 10) + "%";
+  bot.el.style.top = (p[1] / 6) + "%";
+  bot.el.style.zIndex = String(Math.round(p[1]));
+  bot.pos = p;
+}
+function mode(bot, m) { bot.el.dataset.state = m; }
+function say(bot, text, ms = 3800) {
+  if (!text) return;
+  bot.bub.textContent = text;
+  bot.bub.classList.add("show");
+  clearTimeout(bot.bt);
+  bot.bt = setTimeout(() => bot.bub.classList.remove("show"), ms);
+}
+async function walk(bot, target, tok) {
+  if (REDUCE) { put(bot, target, 0); return tok === bot.token; }
+  mode(bot, "awake");
+  bot.el.classList.add("walking");
+  for (const p of route(bot.pos, target)) {
+    if (tok !== bot.token) break;
+    const d = Math.hypot(p[0] - bot.pos[0], p[1] - bot.pos[1]);
+    if (d < 1) continue;
+    bot.art.style.transform = p[0] < bot.pos[0] - 1 ? "scaleX(-1)" : "";
+    const secs = d / SPEED;
+    put(bot, p, secs);
+    await sleep(secs * 1000 + 40);
+  }
+  bot.el.classList.remove("walking");
+  bot.art.style.transform = "";
+  return tok === bot.token;
+}
+function claim(bot, list, key) {
+  const taken = new Set(officeBots.filter(b => b !== bot && b.claim && b.claim[0] === key).map(b => b.claim[1]));
+  const free = list.map((_, i) => i).filter(i => !taken.has(i));
+  const i = key === "spot" ? pick(free.length ? free : list.map((_, j) => j)) : (free[0] ?? 0);
+  bot.claim = [key, i];
+  return list[i];
+}
+async function wait(bot, tok, ms) { await sleep(ms); return tok === bot.token; }
+
+async function live(bot) {
+  const tok = ++bot.token;
+  const st = bot.state;
+  if (st === "working") {
+    bot.claim = ["desk", bot.id];
+    if (!await walk(bot, DESK[bot.id], tok)) return;
+    mode(bot, "working");
+    say(bot, bot.c.quips.working, 3000);
+    while (tok === bot.token) {
+      if (!await wait(bot, tok, rand(30000, 70000))) return;
+      if (REDUCE) continue;
+      if (Math.random() < .4) {
+        const s = SPOTS[pick(WORK_BREAK)];
+        if (!await walk(bot, s.p, tok)) return;
+        say(bot, pick(s.say));
+        if (!await wait(bot, tok, rand(4000, 7000))) return;
+        if (!await walk(bot, DESK[bot.id], tok)) return;
+        mode(bot, "working");
+      } else {
+        say(bot, bot.c.quips.working, 3000);
+      }
+    }
+  } else if (st === "paused") {
+    if (!await walk(bot, claim(bot, COUCH, "couch"), tok)) return;
+    mode(bot, "paused");
+    say(bot, bot.c.quips.paused);
+  } else if (st === "blocked") {
+    if (!await walk(bot, claim(bot, QUEUE, "queue"), tok)) return;
+    mode(bot, "blocked");
+    while (tok === bot.token) {
+      say(bot, Math.random() < .5 ? bot.c.quips.blocked : pick(BLOCKED_SAY));
+      if (!await wait(bot, tok, rand(14000, 24000))) return;
+    }
+  } else { // idle: wander the office, sometimes nap on the couch
+    while (tok === bot.token) {
+      if (!REDUCE && Math.random() < .18) {
+        if (!await walk(bot, claim(bot, COUCH, "couch"), tok)) return;
+        mode(bot, "idle");
+        if (!await wait(bot, tok, rand(15000, 28000))) return;
+        continue;
+      }
+      const spot = claim(bot, SPOTS.map(s => s.p), "spot");
+      const s = SPOTS.find(x => x.p === spot);
+      if (!await walk(bot, spot, tok)) return;
+      mode(bot, "awake");
+      if (Math.random() < .55) say(bot, Math.random() < .3 ? bot.c.quips.idle : pick(s.say));
+      if (REDUCE) return;
+      if (!await wait(bot, tok, rand(7000, 15000))) return;
+    }
+  }
+}
+
+function officeSync() {
+  for (const bot of officeBots) {
+    const a = (data && data.agents || {})[bot.id] || {};
+    const st = STATE_LABEL[a.state] ? a.state : "idle";
+    document.querySelectorAll(`[data-desk="${bot.id}"]`).forEach(g => g.classList.toggle("on", st === "working"));
+    if (st === bot.state) continue;
+    const first = bot.state === null;
+    bot.state = st;
+    if (first) {
+      const start = st === "working" ? DESK[bot.id] : st === "paused" ? claim(bot, COUCH, "couch") : st === "blocked" ? claim(bot, QUEUE, "queue") : claim(bot, SPOTS.map(s => s.p), "spot");
+      put(bot, start, 0);
+    }
+    live(bot);
+  }
+}
+
 load();
 setInterval(load, 60000);
 setInterval(render, 15000);
