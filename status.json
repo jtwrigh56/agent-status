@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-23T15:46:51Z",
+  "updated": "2026-12-23T15:49:51Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "life_pass round 2 fixes",
-      "since": "2026-12-23T15:46:51Z"
+      "state": "idle",
+      "task": "life_pass r2 written",
+      "since": "2026-12-23T15:49:51Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "life_pass r1: changes requested",
-      "since": "2026-12-23T15:46:51Z"
+      "state": "working",
+      "task": "Reviewing life_pass (round 2)",
+      "since": "2026-12-23T15:49:51Z"
     },
     "frob": {
       "state": "idle",
