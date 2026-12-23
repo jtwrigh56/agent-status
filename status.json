@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T20:49:34Z",
+  "updated": "2026-12-23T20:55:28Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Life pass A submitted",
-      "since": "2026-12-23T20:46:06Z"
+      "state": "working",
+      "task": "Life pass A round 2 + slider + repeats",
+      "since": "2026-12-23T20:55:28Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing life pass A (round 1)",
-      "since": "2026-12-23T20:46:06Z"
+      "state": "idle",
+      "task": "Life pass A r1: changes requested",
+      "since": "2026-12-23T20:55:28Z"
     },
     "pixie": {
       "since": "2026-12-23T15:37:34Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-23T20:55:28Z",
+      "who": "Frib",
+      "text": "Frib: life_pass_a r1 CHANGES REQUESTED (call duck, double sound)"
+    },
     {
       "at": "2026-12-23T20:49:34Z",
       "who": "Gurb",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T05:06:33Z",
       "who": "Pixie",
       "text": "Pixie joined the crew (image artist)."
-    },
-    {
-      "at": "2026-12-23T05:04:36Z",
-      "who": "Claude",
-      "text": "15 images ready for picking."
     }
   ],
   "progress": {
@@ -398,7 +398,7 @@
         },
         {
           "t": "Ambience slider and repeat rule",
-          "s": "next"
+          "s": "doing"
         }
       ]
     },
