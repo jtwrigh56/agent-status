@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T20:31:08Z",
+  "updated": "2026-12-24T20:35:33Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -14,13 +14,13 @@
     },
     "frob": {
       "state": "idle",
-      "task": "Poll text submitted",
-      "since": "2026-12-24T16:37:18Z"
+      "task": "Standing by",
+      "since": "2026-12-24T20:35:33Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing refusal poll text",
-      "since": "2026-12-24T16:37:18Z"
+      "state": "idle",
+      "task": "Poll text approved",
+      "since": "2026-12-24T20:35:33Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T20:35:33Z",
+      "who": "Frib",
+      "text": "Frib: refusal_poll_text APPROVED (committed)"
+    },
     {
       "at": "2026-12-24T20:31:08Z",
       "who": null,
@@ -232,15 +237,10 @@
       "at": "2026-12-23T21:50:12Z",
       "who": "Pixie",
       "text": "Pixie started Fiona's cast picture"
-    },
-    {
-      "at": "2026-12-23T21:45:50Z",
-      "who": "Frob",
-      "text": "Frob submitted life pass B round 2"
     }
   ],
   "progress": {
-    "computed": "2026-12-24T16:28:14Z",
+    "computed": "2026-12-24T20:35:33Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -254,10 +254,10 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 37,
-        "approved": 37,
-        "first_time": 19,
-        "rounds": 57,
+        "units": 38,
+        "approved": 38,
+        "first_time": 20,
+        "rounds": 58,
         "blocking": 37
       }
     },
@@ -326,8 +326,12 @@
         "playable": true
       }
     ],
-    "approved_units": 59,
+    "approved_units": 60,
     "recent": [
+      {
+        "date": "2026-12-24",
+        "text": "feat: refusal_poll_text approved"
+      },
       {
         "date": "2026-12-24",
         "text": "feat: ch07_refusal_playable approved"
@@ -347,10 +351,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: real_assets_1 approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: fiona_cast approved"
       }
     ],
     "first_date": "2026-11-06"
