@@ -6,7 +6,8 @@
   status.py waiting "<item>" "<item>" ...      # replaces the Waiting-on-you list
   status.py coordinator <online|paused>
   status.py push [file]                       # upload status.json (or another file) to GitHub via Composio
-  status.py spend <service> <calls> [--usd X] [--seconds S]   # add paid generation calls (gemini|elevenlabs)
+  status.py spend <service> <calls> [--usd X] [--seconds S] [--credits N]   # add paid generation calls (gemini|elevenlabs|davinci)
+  status.py subs                              # copy AI plan names + renewal dates (no amounts) from ../ai-subscriptions/known_plans.json
   status.py goal "<goal>" "<item>" <done|doing|next|waiting>  # set one roadmap item (adds it if new)
   status.py progress                          # recompute review stats (+ chapters) from the mission's repo
   status.py mission "<name>" <repo-path> [--kind K] [--chapters]   # start a new mission; archives the current one
@@ -186,13 +187,15 @@ def main(argv):
     elif cmd == "coordinator":
         d["coordinator"] = args[0]
     elif cmd == "spend":
-        usd, secs = opt(args, "--usd"), opt(args, "--seconds")
+        usd, secs, cr = opt(args, "--usd"), opt(args, "--seconds"), opt(args, "--credits")
         sp = d.setdefault("spend", {}).setdefault(args[0], {"calls": 0})
         sp["calls"] = sp.get("calls", 0) + int(args[1])
         if usd:
             sp["usd"] = round(sp.get("usd", 0) + float(usd), 2)
         if secs:
             sp["seconds"] = round(sp.get("seconds", 0) + float(secs), 1)
+        if cr:
+            sp["credits_used"] = round(sp.get("credits_used", 0) + float(cr), 1)
     elif cmd == "goal":
         goal, item, st = args[0], args[1], args[2]
         if st not in GOAL_STATES:
@@ -207,6 +210,13 @@ def main(argv):
             it["s"] = st
         else:
             g["items"].append({"t": item, "s": st})
+    elif cmd == "subs":
+        src = os.path.join(os.path.dirname(HERE), "ai-subscriptions", "known_plans.json")
+        with open(src) as f:
+            plans = json.load(f)
+        # public page: names, plan tier and renewal dates only, never amounts or notes
+        d["subscriptions"] = [{"name": k["name"], "plan": k.get("plan", ""), "next": k.get("next"),
+                               "every_months": k.get("every_months")} for k in plans]
     elif cmd == "progress":
         m = d.get("mission") or {}
         repo = os.path.normpath(os.path.join(HERE, m["repo"])) if m.get("repo") else REPO
