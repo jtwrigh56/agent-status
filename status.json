@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:30:39Z",
+  "updated": "2026-12-24T04:31:11Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -8,9 +8,9 @@
       "since": "2026-12-24T04:30:39Z"
     },
     "girb": {
-      "state": "working",
-      "task": "Reviewing refusal outline (round 3)",
-      "since": "2026-12-24T04:30:39Z"
+      "state": "idle",
+      "task": "Refusal outline approved",
+      "since": "2026-12-24T04:31:11Z"
     },
     "frob": {
       "state": "working",
@@ -39,6 +39,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:31:11Z",
+      "who": "Girb",
+      "text": "Girb: refusal outline r3 APPROVED (committed); waiting on 3 human answers"
+    },
     {
       "at": "2026-12-24T04:30:27Z",
       "who": "Girb",
@@ -233,33 +238,28 @@
       "at": "2026-12-23T19:26:24Z",
       "who": "Frib",
       "text": "Frib: svg_icons_2 r2 APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T19:23:53Z",
-      "who": "Gurb",
-      "text": "life_pass a34 gate restored (committed)"
     }
   ],
   "progress": {
-    "computed": "2026-12-23T22:13:19Z",
+    "computed": "2026-12-24T04:31:11Z",
     "stats": {
       "story": {
         "maker": "Gurb",
         "reviewer": "Girb",
-        "units": 20,
-        "approved": 20,
+        "units": 21,
+        "approved": 21,
         "first_time": 7,
-        "rounds": 40,
-        "blocking": 36
+        "rounds": 43,
+        "blocking": 41
       },
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 34,
+        "units": 35,
         "approved": 34,
         "first_time": 17,
-        "rounds": 53,
-        "blocking": 35
+        "rounds": 54,
+        "blocking": 37
       }
     },
     "chapters": [
@@ -307,7 +307,7 @@
       },
       {
         "n": 7,
-        "name": "perfect shot",
+        "name": "refusal",
         "written": true,
         "approved": true,
         "playable": true
