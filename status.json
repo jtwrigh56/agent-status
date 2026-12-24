@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T15:37:16Z",
+  "updated": "2026-12-24T15:38:31Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Writing Fiona's refusal-branch scenes",
-      "since": "2026-12-24T04:47:09Z"
+      "state": "idle",
+      "task": "Refusal scripts written",
+      "since": "2026-12-24T15:38:31Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "Refusal outline approved",
-      "since": "2026-12-24T04:31:11Z"
+      "state": "working",
+      "task": "Reviewing refusal-branch scripts",
+      "since": "2026-12-24T15:38:31Z"
     },
     "frob": {
       "state": "working",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T15:38:31Z",
+      "who": "Gurb",
+      "text": "Gurb finished Fiona's refusal-branch scripts"
+    },
     {
       "at": "2026-12-24T15:37:15Z",
       "who": "Frob",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T20:47:39Z",
       "who": "Gurb",
       "text": "Human: separate ambience slider; repeats only where natural"
-    },
-    {
-      "at": "2026-12-23T20:46:06Z",
-      "who": "Frob",
-      "text": "Frob submitted life pass part A"
     }
   ],
   "progress": {
