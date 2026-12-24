@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:53:28Z",
+  "updated": "2026-12-24T23:54:09Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T20:35:33Z"
     },
     "pixie": {
-      "since": "2026-12-24T23:53:28Z",
-      "state": "working",
-      "task": "Pier picture v2 (night)"
+      "since": "2026-12-24T23:54:09Z",
+      "state": "idle",
+      "task": "Pier v2 ready for pick"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -40,6 +40,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T23:54:09Z",
+      "who": "Pixie",
+      "text": "Pixie finished the night pier picture"
+    },
     {
       "at": "2026-12-24T23:53:28Z",
       "who": "Pixie",
@@ -234,11 +239,6 @@
       "at": "2026-12-23T22:06:36Z",
       "who": "Frob",
       "text": "Frob submitted Fiona's cast avatar"
-    },
-    {
-      "at": "2026-12-23T21:59:09Z",
-      "who": "Frob",
-      "text": "Human picked Fiona's cast v1"
     }
   ],
   "progress": {
@@ -359,8 +359,8 @@
   },
   "spend": {
     "gemini": {
-      "calls": 36,
-      "usd": 1.44,
+      "calls": 37,
+      "usd": 1.48,
       "label": "Gemini images",
       "credit": 5.0,
       "note": "about $0.04 per image"
