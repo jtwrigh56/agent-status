@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:41:42Z",
+  "updated": "2026-12-24T04:43:15Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T04:29:30Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:41:42Z",
-      "state": "working",
-      "task": "Donnie intro: free fix (clock, first frames)"
+      "since": "2026-12-24T04:43:15Z",
+      "state": "idle",
+      "task": "Waiting for DaVinci refill (Dec 31)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,12 +34,16 @@
     }
   },
   "waiting_on_you": [
-    "Watch Donnie's intro",
     "3 questions on Fiona's refusal branch",
-    "The last 2 intro videos (after the refill)",
+    "After Dec 31: Donnie re-take, Fiona + Nathan intros (need refs)",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:43:15Z",
+      "who": "Pixie",
+      "text": "Donnie re-take deferred to after the refill"
+    },
     {
       "at": "2026-12-24T04:41:42Z",
       "who": "Pixie",
@@ -234,11 +238,6 @@
       "at": "2026-12-23T19:54:59Z",
       "who": null,
       "text": "Mission Control now tracks missions; VIRAL is the current one"
-    },
-    {
-      "at": "2026-12-23T19:50:17Z",
-      "who": null,
-      "text": "Mission Control: progress and AI spend panels"
     }
   ],
   "progress": {
