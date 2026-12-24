@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:49:45Z",
+  "updated": "2026-12-24T03:58:30Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,9 +13,9 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Standing by",
-      "since": "2026-12-23T22:13:19Z"
+      "state": "working",
+      "task": "Rammiel's portraits + Alicia's intro video",
+      "since": "2026-12-24T03:58:30Z"
     },
     "frib": {
       "state": "idle",
@@ -23,9 +23,9 @@
       "since": "2026-12-23T22:13:19Z"
     },
     "pixie": {
-      "since": "2026-12-24T03:49:02Z",
+      "since": "2026-12-24T03:58:30Z",
       "state": "idle",
-      "task": "Alicia intro v1 made; waiting on review"
+      "task": "Alicia intro approved"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,14 +34,17 @@
     }
   },
   "waiting_on_you": [
-    "Watch Alicia's intro video",
-    "Rammiel's portraits",
     "The other 5 intro videos",
     "Fiona's refusal branch",
     "Two Mac checks",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T03:58:30Z",
+      "who": "Frob",
+      "text": "Human added Rammiel's portraits; approved Alicia's intro"
+    },
     {
       "at": "2026-12-24T03:49:45Z",
       "who": null,
@@ -236,11 +239,6 @@
       "at": "2026-12-23T15:46:51Z",
       "who": "Girb",
       "text": "Girb: life_pass r1 CHANGES REQUESTED"
-    },
-    {
-      "at": "2026-12-23T15:44:50Z",
-      "who": "Gurb",
-      "text": "Gurb finished life_pass r1"
     }
   ],
   "progress": {
@@ -427,7 +425,7 @@
         },
         {
           "t": "Rammiel portraits",
-          "s": "waiting"
+          "s": "doing"
         },
         {
           "t": "Six intro videos",
