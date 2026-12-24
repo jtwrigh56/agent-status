@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:04:00Z",
+  "updated": "2026-12-24T04:13:45Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-23T22:13:19Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:04:00Z",
-      "state": "working",
-      "task": "Jamie's and Hailey's intro videos"
+      "since": "2026-12-24T04:13:45Z",
+      "state": "idle",
+      "task": "Jamie + Hailey intros made; waiting on review"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,12 +34,18 @@
     }
   },
   "waiting_on_you": [
-    "The other 5 intro videos",
+    "Watch Jamie's and Hailey's intros",
+    "The other 3 intro videos",
     "Fiona's refusal branch",
     "Two Mac checks",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:13:45Z",
+      "who": "Pixie",
+      "text": "Pixie made Jamie and Hailey intros (880 credits)"
+    },
     {
       "at": "2026-12-24T04:04:00Z",
       "who": "Pixie",
@@ -234,11 +240,6 @@
       "at": "2026-12-23T15:58:50Z",
       "who": "Frib",
       "text": "Frib: menus r2 APPROVED (committed 78db228)"
-    },
-    {
-      "at": "2026-12-23T15:50:56Z",
-      "who": "Girb",
-      "text": "Girb: life_pass r2 APPROVED (committed)"
     }
   ],
   "progress": {
@@ -371,11 +372,11 @@
       "note": "plan credits, no extra charges"
     },
     "davinci": {
-      "calls": 1,
+      "calls": 3,
       "label": "DaVinci video",
-      "credits_used": 484.0,
+      "credits_used": 1364.0,
       "credit_pool": 2200,
-      "note": "plan credits; Alicia intro v1 made"
+      "note": "plan credits; Alicia, Jamie and Hailey intros"
     }
   },
   "roadmap": [
