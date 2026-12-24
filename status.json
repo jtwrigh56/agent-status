@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T16:20:46Z",
+  "updated": "2026-12-24T16:21:19Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Poll post wording",
-      "since": "2026-12-24T16:20:46Z"
+      "state": "idle",
+      "task": "Poll text written",
+      "since": "2026-12-24T16:21:19Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "Refusal scripts approved",
-      "since": "2026-12-24T15:45:07Z"
+      "state": "working",
+      "task": "Reviewing poll text",
+      "since": "2026-12-24T16:21:19Z"
     },
     "frob": {
       "state": "idle",
