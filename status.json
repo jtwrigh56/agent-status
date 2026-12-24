@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T04:23:53Z",
+  "updated": "2026-12-24T04:24:59Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Fiona's refusal challenge: outline",
-      "since": "2026-12-24T04:22:56Z"
+      "state": "idle",
+      "task": "Refusal outline written",
+      "since": "2026-12-24T04:24:59Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "Repeats approved",
-      "since": "2026-12-23T20:49:07Z"
+      "state": "working",
+      "task": "Reviewing Fiona's refusal outline",
+      "since": "2026-12-24T04:24:59Z"
     },
     "frob": {
       "state": "idle",
