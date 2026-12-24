@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:28:14Z",
+  "updated": "2026-12-24T16:37:18Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Poll text + card timing",
-      "since": "2026-12-24T16:28:14Z"
+      "state": "idle",
+      "task": "Poll text submitted",
+      "since": "2026-12-24T16:37:18Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Refusal branch approved",
-      "since": "2026-12-24T16:28:14Z"
+      "state": "working",
+      "task": "Reviewing refusal poll text",
+      "since": "2026-12-24T16:37:18Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
