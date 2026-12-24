@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-24T04:21:45Z",
+  "updated": "2026-12-24T04:22:56Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Delivery notices fixed",
-      "since": "2026-12-23T20:49:34Z"
+      "state": "working",
+      "task": "Fiona's refusal challenge: outline",
+      "since": "2026-12-24T04:22:56Z"
     },
     "girb": {
       "state": "idle",
@@ -34,11 +34,15 @@
     }
   },
   "waiting_on_you": [
-    "Fiona's refusal branch",
     "The other 3 intro videos",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:22:56Z",
+      "who": "Gurb",
+      "text": "Human chose a rushed replacement challenge for Fiona's refusal branch"
+    },
     {
       "at": "2026-12-24T04:21:45Z",
       "who": "Pixie",
@@ -233,11 +237,6 @@
       "at": "2026-12-23T16:37:14Z",
       "who": "Frib",
       "text": "Frib: svg_icons_2 r1 CHANGES REQUESTED (retry arrow)"
-    },
-    {
-      "at": "2026-12-23T16:34:33Z",
-      "who": "Frib",
-      "text": "Mission Control: new office view"
     }
   ],
   "progress": {
@@ -449,7 +448,7 @@
         },
         {
           "t": "Fiona refusal branch",
-          "s": "waiting"
+          "s": "doing"
         }
       ]
     },
