@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:44:30Z",
+  "updated": "2026-12-24T03:49:02Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-23T22:13:19Z"
     },
     "pixie": {
-      "since": "2026-12-24T03:38:46Z",
-      "state": "working",
-      "task": "Alicia's intro video (DaVinci)"
+      "since": "2026-12-24T03:49:02Z",
+      "state": "idle",
+      "task": "Alicia intro v1 made; waiting on review"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,13 +34,19 @@
     }
   },
   "waiting_on_you": [
+    "Watch Alicia's intro video",
     "Rammiel's portraits",
-    "The 6 intro videos",
+    "The other 5 intro videos",
     "Fiona's refusal branch",
     "Two Mac checks",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T03:49:02Z",
+      "who": "Pixie",
+      "text": "Pixie made Alicia's intro v1 (484 credits)"
+    },
     {
       "at": "2026-12-24T03:44:30Z",
       "who": null,
@@ -235,11 +241,6 @@
       "at": "2026-12-23T15:42:41Z",
       "who": "DJ",
       "text": "DJ delivered 17 sounds (18 calls)"
-    },
-    {
-      "at": "2026-12-23T15:40:17Z",
-      "who": "Gurb",
-      "text": "Life pass started"
     }
   ],
   "progress": {
@@ -372,11 +373,11 @@
       "note": "plan credits, no extra charges"
     },
     "davinci": {
-      "calls": 0,
+      "calls": 1,
       "label": "DaVinci video",
-      "credits_used": 0,
+      "credits_used": 484.0,
       "credit_pool": 2200,
-      "note": "plan credits; one test clip in progress"
+      "note": "plan credits; Alicia intro v1 made"
     }
   },
   "roadmap": [
