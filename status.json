@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-24T15:57:20Z",
+  "updated": "2026-12-24T16:20:46Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Refusal scripts r2 written",
-      "since": "2026-12-24T15:44:33Z"
+      "state": "working",
+      "task": "Poll post wording",
+      "since": "2026-12-24T16:20:46Z"
     },
     "girb": {
       "state": "idle",
@@ -13,14 +13,14 @@
       "since": "2026-12-24T15:45:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Build Fiona's refusal branch",
-      "since": "2026-12-24T15:57:20Z"
+      "state": "idle",
+      "task": "Refusal branch build submitted",
+      "since": "2026-12-24T16:20:46Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Smaller download approved",
-      "since": "2026-12-24T15:57:20Z"
+      "state": "working",
+      "task": "Reviewing refusal branch build",
+      "since": "2026-12-24T16:20:46Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T16:20:46Z",
+      "who": "Frob",
+      "text": "Frob built Fiona's refusal branch"
+    },
     {
       "at": "2026-12-24T15:57:20Z",
       "who": "Frib",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T21:13:10Z",
       "who": "Frib",
       "text": "Frib: life_pass_a r2 APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T21:06:21Z",
-      "who": "Frob",
-      "text": "Frob submitted life pass A round 2"
     }
   ],
   "progress": {
