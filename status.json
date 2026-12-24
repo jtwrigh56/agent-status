@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:58:30Z",
+  "updated": "2026-12-24T04:04:00Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-23T22:13:19Z"
     },
     "pixie": {
-      "since": "2026-12-24T03:58:30Z",
-      "state": "idle",
-      "task": "Alicia intro approved"
+      "since": "2026-12-24T04:04:00Z",
+      "state": "working",
+      "task": "Jamie's and Hailey's intro videos"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -40,6 +40,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:04:00Z",
+      "who": "Pixie",
+      "text": "Pixie started Jamie and Hailey intros"
+    },
     {
       "at": "2026-12-24T03:58:30Z",
       "who": "Frob",
@@ -234,11 +239,6 @@
       "at": "2026-12-23T15:50:56Z",
       "who": "Girb",
       "text": "Girb: life_pass r2 APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T15:46:51Z",
-      "who": "Girb",
-      "text": "Girb: life_pass r1 CHANGES REQUESTED"
     }
   ],
   "progress": {
