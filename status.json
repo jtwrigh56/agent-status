@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T04:27:18Z",
+  "updated": "2026-12-24T04:28:33Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Refusal outline round 2",
-      "since": "2026-12-24T04:27:18Z"
+      "state": "idle",
+      "task": "Refusal outline r2 written",
+      "since": "2026-12-24T04:28:33Z"
     },
     "girb": {
-      "state": "idle",
-      "task": "Refusal outline r1: changes requested",
-      "since": "2026-12-24T04:27:18Z"
+      "state": "working",
+      "task": "Reviewing refusal outline (round 2)",
+      "since": "2026-12-24T04:28:33Z"
     },
     "frob": {
       "state": "idle",
