@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:53:53Z",
+  "updated": "2026-12-24T15:37:16Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T15:37:15Z",
+      "who": "Frob",
+      "text": "Usage limit reset; crew resumed"
+    },
     {
       "at": "2026-12-24T04:53:53Z",
       "who": "Frib",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T20:46:06Z",
       "who": "Frob",
       "text": "Frob submitted life pass part A"
-    },
-    {
-      "at": "2026-12-23T20:31:20Z",
-      "who": null,
-      "text": "Mission Control: readability fixes"
     }
   ],
   "progress": {
