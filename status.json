@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T15:45:07Z",
+  "updated": "2026-12-24T15:50:57Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T15:45:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Smaller download (lossy photos)",
-      "since": "2026-12-24T04:53:53Z"
+      "state": "idle",
+      "task": "Smaller download submitted",
+      "since": "2026-12-24T15:50:57Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Real assets approved",
-      "since": "2026-12-24T04:53:53Z"
+      "state": "working",
+      "task": "Reviewing smaller download",
+      "since": "2026-12-24T15:50:57Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T15:50:57Z",
+      "who": "Frob",
+      "text": "Frob: download 144.8 → 88.6 MB, submitted"
+    },
     {
       "at": "2026-12-24T15:45:07Z",
       "who": "Girb",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T20:55:28Z",
       "who": "Frib",
       "text": "Frib: life_pass_a r1 CHANGES REQUESTED (call duck, double sound)"
-    },
-    {
-      "at": "2026-12-23T20:49:34Z",
-      "who": "Gurb",
-      "text": "Gurb: delivery order + wording (committed)"
     }
   ],
   "progress": {
