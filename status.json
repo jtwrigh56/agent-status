@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T15:44:33Z",
+  "updated": "2026-12-24T15:45:07Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -8,9 +8,9 @@
       "since": "2026-12-24T15:44:33Z"
     },
     "girb": {
-      "state": "working",
-      "task": "Reviewing refusal scripts (round 2)",
-      "since": "2026-12-24T15:44:33Z"
+      "state": "idle",
+      "task": "Refusal scripts approved",
+      "since": "2026-12-24T15:45:07Z"
     },
     "frob": {
       "state": "working",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T15:45:07Z",
+      "who": "Girb",
+      "text": "Girb: refusal scripts r2 APPROVED (committed); Frob builds it next"
+    },
     {
       "at": "2026-12-24T15:43:53Z",
       "who": "Girb",
@@ -232,24 +237,19 @@
       "at": "2026-12-23T20:49:34Z",
       "who": "Gurb",
       "text": "Gurb: delivery order + wording (committed)"
-    },
-    {
-      "at": "2026-12-23T20:49:07Z",
-      "who": "Girb",
-      "text": "Girb: life_pass_repeats APPROVED (committed)"
     }
   ],
   "progress": {
-    "computed": "2026-12-24T04:53:53Z",
+    "computed": "2026-12-24T15:45:07Z",
     "stats": {
       "story": {
         "maker": "Gurb",
         "reviewer": "Girb",
-        "units": 21,
-        "approved": 21,
+        "units": 22,
+        "approved": 22,
         "first_time": 7,
-        "rounds": 43,
-        "blocking": 41
+        "rounds": 45,
+        "blocking": 43
       },
       "code": {
         "maker": "Frob",
@@ -306,7 +306,7 @@
       },
       {
         "n": 7,
-        "name": "refusal",
+        "name": "refusal scripts",
         "written": true,
         "approved": true,
         "playable": true
@@ -326,8 +326,12 @@
         "playable": true
       }
     ],
-    "approved_units": 55,
+    "approved_units": 56,
     "recent": [
+      {
+        "date": "2026-12-24",
+        "text": "story: ch07_refusal_scripts approved"
+      },
       {
         "date": "2026-12-23",
         "text": "feat: real_assets_1 approved"
@@ -347,10 +351,6 @@
       {
         "date": "2026-12-23",
         "text": "story: life_pass_repeats approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: images_2 approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -448,7 +448,7 @@
         },
         {
           "t": "Fiona refusal branch",
-          "s": "doing"
+          "s": "done"
         }
       ]
     },
@@ -470,6 +470,10 @@
         {
           "t": "Playtest",
           "s": "waiting"
+        },
+        {
+          "t": "Build Fiona's refusal branch",
+          "s": "next"
         }
       ]
     }
