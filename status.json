@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:22:56Z",
+  "updated": "2026-12-24T16:28:14Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Refusal branch build submitted",
-      "since": "2026-12-24T16:20:46Z"
+      "state": "working",
+      "task": "Poll text + card timing",
+      "since": "2026-12-24T16:28:14Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing refusal branch build",
-      "since": "2026-12-24T16:20:46Z"
+      "state": "idle",
+      "task": "Refusal branch approved",
+      "since": "2026-12-24T16:28:14Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T16:28:14Z",
+      "who": "Frib",
+      "text": "Frib: ch07_refusal_playable APPROVED (committed) — Fiona's refusal branch is playable"
+    },
     {
       "at": "2026-12-24T16:22:56Z",
       "who": "Girb",
@@ -232,32 +237,27 @@
       "at": "2026-12-23T21:36:44Z",
       "who": "Frib",
       "text": "Frib: life_pass_b r1 CHANGES REQUESTED (title leak in tests)"
-    },
-    {
-      "at": "2026-12-23T21:29:24Z",
-      "who": "Frob",
-      "text": "Frob submitted life pass part B"
     }
   ],
   "progress": {
-    "computed": "2026-12-24T15:57:20Z",
+    "computed": "2026-12-24T16:28:14Z",
     "stats": {
       "story": {
         "maker": "Gurb",
         "reviewer": "Girb",
-        "units": 22,
-        "approved": 22,
+        "units": 23,
+        "approved": 23,
         "first_time": 7,
-        "rounds": 45,
-        "blocking": 43
+        "rounds": 47,
+        "blocking": 44
       },
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 36,
-        "approved": 36,
-        "first_time": 18,
-        "rounds": 56,
+        "units": 37,
+        "approved": 37,
+        "first_time": 19,
+        "rounds": 57,
         "blocking": 37
       }
     },
@@ -326,8 +326,16 @@
         "playable": true
       }
     ],
-    "approved_units": 57,
+    "approved_units": 59,
     "recent": [
+      {
+        "date": "2026-12-24",
+        "text": "feat: ch07_refusal_playable approved"
+      },
+      {
+        "date": "2026-12-24",
+        "text": "story: refusal_poll_text approved"
+      },
       {
         "date": "2026-12-24",
         "text": "feat: smaller_download approved"
@@ -343,14 +351,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: fiona_cast approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: life_pass_b approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: life_pass_a approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -473,7 +473,7 @@
         },
         {
           "t": "Build Fiona's refusal branch",
-          "s": "doing"
+          "s": "done"
         }
       ]
     }
