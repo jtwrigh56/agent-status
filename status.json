@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:35:29Z",
+  "updated": "2026-12-24T04:41:42Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T04:29:30Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:35:29Z",
-      "state": "idle",
-      "task": "Donnie intro made; waiting on review"
+      "since": "2026-12-24T04:41:42Z",
+      "state": "working",
+      "task": "Donnie intro: free fix (clock, first frames)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -40,6 +40,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:41:42Z",
+      "who": "Pixie",
+      "text": "Human: Donnie's clock flickers, first frames off; free ffmpeg fix"
+    },
     {
       "at": "2026-12-24T04:35:29Z",
       "who": "Pixie",
@@ -234,11 +239,6 @@
       "at": "2026-12-23T19:50:17Z",
       "who": null,
       "text": "Mission Control: progress and AI spend panels"
-    },
-    {
-      "at": "2026-12-23T19:48:59Z",
-      "who": "Frob",
-      "text": "Frob submitted images"
     }
   ],
   "progress": {
