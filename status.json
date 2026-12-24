@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:28:47Z",
+  "updated": "2026-12-24T23:30:18Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T20:35:33Z"
     },
     "pixie": {
-      "since": "2026-12-24T23:28:47Z",
-      "state": "working",
-      "task": "Refusal live-stream pictures (3, Gemini)"
+      "since": "2026-12-24T23:30:18Z",
+      "state": "idle",
+      "task": "Live-stream pictures ready for picks"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,10 +34,14 @@
     }
   },
   "waiting_on_you": [
-    "After Dec 31: Donnie re-take, Fiona + Nathan intros (need refs)",
-    "Playtest notes"
+    "Pick: refusal live-stream pictures (pier, rooftop, turnout)"
   ],
   "log": [
+    {
+      "at": "2026-12-24T23:30:18Z",
+      "who": "Pixie",
+      "text": "Pixie finished 3 refusal live-stream pictures"
+    },
     {
       "at": "2026-12-24T23:28:47Z",
       "who": "Pixie",
@@ -232,11 +236,6 @@
       "at": "2026-12-23T21:53:10Z",
       "who": "Frib",
       "text": "Frib: life_pass_b r2 APPROVED — life pass complete"
-    },
-    {
-      "at": "2026-12-23T21:51:26Z",
-      "who": "Pixie",
-      "text": "Pixie delivered Fiona's cast (3 calls)"
     }
   ],
   "progress": {
@@ -357,8 +356,8 @@
   },
   "spend": {
     "gemini": {
-      "calls": 33,
-      "usd": 1.32,
+      "calls": 36,
+      "usd": 1.44,
       "label": "Gemini images",
       "credit": 5.0,
       "note": "about $0.04 per image"
