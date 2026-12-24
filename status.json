@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T15:38:31Z",
+  "updated": "2026-12-24T15:43:53Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Refusal scripts written",
-      "since": "2026-12-24T15:38:31Z"
+      "state": "working",
+      "task": "Refusal scripts round 2",
+      "since": "2026-12-24T15:43:53Z"
     },
     "girb": {
-      "state": "working",
-      "task": "Reviewing refusal-branch scripts",
-      "since": "2026-12-24T15:38:31Z"
+      "state": "idle",
+      "task": "Refusal scripts r1: changes requested",
+      "since": "2026-12-24T15:43:53Z"
     },
     "frob": {
       "state": "working",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T15:43:53Z",
+      "who": "Girb",
+      "text": "Girb: refusal scripts r1 CHANGES REQUESTED (card text, pier line)"
+    },
     {
       "at": "2026-12-24T15:38:31Z",
       "who": "Gurb",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T20:49:07Z",
       "who": "Girb",
       "text": "Girb: life_pass_repeats APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T20:47:39Z",
-      "who": "Gurb",
-      "text": "Human: separate ambience slider; repeats only where natural"
     }
   ],
   "progress": {
