@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T22:13:19Z",
+  "updated": "2026-12-24T03:38:46Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-23T22:13:19Z"
     },
     "pixie": {
-      "since": "2026-12-23T21:59:09Z",
-      "state": "idle",
-      "task": "Fiona's cast picked (v1)"
+      "since": "2026-12-24T03:38:46Z",
+      "state": "working",
+      "task": "Alicia's intro video (DaVinci)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T03:38:46Z",
+      "who": "Pixie",
+      "text": "Pixie now handles video (DaVinci AI)"
+    },
     {
       "at": "2026-12-23T22:13:19Z",
       "who": "Frib",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T15:37:34Z",
       "who": "Pixie",
       "text": "Human picked all 12 feed posts + both haunted images"
-    },
-    {
-      "at": "2026-12-23T14:33:17Z",
-      "who": "Pixie",
-      "text": "Pixie delivered 12 feed posts + 2 haunted images (14 calls)"
     }
   ],
   "progress": {
@@ -423,7 +423,7 @@
         },
         {
           "t": "Six intro videos",
-          "s": "waiting"
+          "s": "doing"
         },
         {
           "t": "Title layout and splash on all apps",
