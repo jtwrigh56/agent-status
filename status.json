@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:37:18Z",
+  "updated": "2026-12-24T20:31:08Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T20:31:08Z",
+      "who": null,
+      "text": "Usage limit reset; Frib resumed"
+    },
     {
       "at": "2026-12-24T16:28:14Z",
       "who": "Frib",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T21:45:50Z",
       "who": "Frob",
       "text": "Frob submitted life pass B round 2"
-    },
-    {
-      "at": "2026-12-23T21:36:44Z",
-      "who": "Frib",
-      "text": "Frib: life_pass_b r1 CHANGES REQUESTED (title leak in tests)"
     }
   ],
   "progress": {
