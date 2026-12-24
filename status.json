@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:43:15Z",
+  "updated": "2026-12-24T04:45:08Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T04:31:11Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Real assets round 2 + Jamie/Hailey intros",
-      "since": "2026-12-24T04:29:30Z"
+      "state": "idle",
+      "task": "Real assets r2 submitted",
+      "since": "2026-12-24T04:45:08Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Real assets r1: changes requested",
-      "since": "2026-12-24T04:29:30Z"
+      "state": "working",
+      "task": "Reviewing real assets (round 2)",
+      "since": "2026-12-24T04:45:08Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -39,6 +39,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:45:08Z",
+      "who": "Frob",
+      "text": "Frob submitted real assets round 2 + Jamie/Hailey intros"
+    },
     {
       "at": "2026-12-24T04:43:15Z",
       "who": "Pixie",
@@ -233,11 +238,6 @@
       "at": "2026-12-23T19:57:20Z",
       "who": "Frib",
       "text": "Frib: images APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T19:54:59Z",
-      "who": null,
-      "text": "Mission Control now tracks missions; VIRAL is the current one"
     }
   ],
   "progress": {
