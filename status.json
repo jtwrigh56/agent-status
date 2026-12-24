@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T04:29:30Z",
+  "updated": "2026-12-24T04:30:27Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Refusal outline r2 written",
-      "since": "2026-12-24T04:28:33Z"
+      "state": "working",
+      "task": "Refusal outline round 3",
+      "since": "2026-12-24T04:30:27Z"
     },
     "girb": {
-      "state": "working",
-      "task": "Reviewing refusal outline (round 2)",
-      "since": "2026-12-24T04:28:33Z"
+      "state": "idle",
+      "task": "Refusal outline r2: changes requested",
+      "since": "2026-12-24T04:30:27Z"
     },
     "frob": {
       "state": "working",
@@ -34,10 +34,16 @@
     }
   },
   "waiting_on_you": [
-    "The other 3 intro videos",
+    "3 questions on Fiona's refusal branch",
+    "The other 2 intro videos (Fiona, Nathan)",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:30:27Z",
+      "who": "Girb",
+      "text": "Girb: refusal outline r2 CHANGES REQUESTED (5 more scripts)"
+    },
     {
       "at": "2026-12-24T04:29:30Z",
       "who": "Frib",
@@ -232,11 +238,6 @@
       "at": "2026-12-23T19:23:53Z",
       "who": "Gurb",
       "text": "life_pass a34 gate restored (committed)"
-    },
-    {
-      "at": "2026-12-23T19:23:33Z",
-      "who": "Girb",
-      "text": "Girb: life_pass_answers APPROVED (committed)"
     }
   ],
   "progress": {
