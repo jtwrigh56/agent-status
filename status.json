@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:31:11Z",
+  "updated": "2026-12-24T04:35:29Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T04:29:30Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:23:53Z",
-      "state": "working",
-      "task": "Donnie's intro video"
+      "since": "2026-12-24T04:35:29Z",
+      "state": "idle",
+      "task": "Donnie intro made; waiting on review"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,11 +34,17 @@
     }
   },
   "waiting_on_you": [
+    "Watch Donnie's intro",
     "3 questions on Fiona's refusal branch",
-    "The other 2 intro videos (Fiona, Nathan)",
+    "The last 2 intro videos (after the refill)",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:35:29Z",
+      "who": "Pixie",
+      "text": "Pixie made Donnie's intro (550 credits)"
+    },
     {
       "at": "2026-12-24T04:31:11Z",
       "who": "Girb",
@@ -233,11 +239,6 @@
       "at": "2026-12-23T19:48:59Z",
       "who": "Frob",
       "text": "Frob submitted images"
-    },
-    {
-      "at": "2026-12-23T19:26:24Z",
-      "who": "Frib",
-      "text": "Frib: svg_icons_2 r2 APPROVED (committed)"
     }
   ],
   "progress": {
@@ -370,11 +371,11 @@
       "note": "plan credits, no extra charges"
     },
     "davinci": {
-      "calls": 3,
+      "calls": 4,
       "label": "DaVinci video",
-      "credits_used": 1364.0,
+      "credits_used": 1914.0,
       "credit_pool": 2200,
-      "note": "plan credits; Alicia, Jamie and Hailey intros"
+      "note": "plan credits; 4 intros made; refill Dec 31"
     }
   },
   "roadmap": [
