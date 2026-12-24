@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:22:56Z",
+  "updated": "2026-12-24T04:23:53Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T04:18:37Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:21:45Z",
-      "state": "idle",
-      "task": "Jamie + Hailey intros approved"
+      "since": "2026-12-24T04:23:53Z",
+      "state": "working",
+      "task": "Donnie's intro video"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:23:53Z",
+      "who": "Pixie",
+      "text": "Pixie started Donnie's intro"
+    },
     {
       "at": "2026-12-24T04:22:56Z",
       "who": "Gurb",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T16:45:20Z",
       "who": "Frob",
       "text": "Frob submitted icon batch 2 round 2"
-    },
-    {
-      "at": "2026-12-23T16:37:14Z",
-      "who": "Frib",
-      "text": "Frib: svg_icons_2 r1 CHANGES REQUESTED (retry arrow)"
     }
   ],
   "progress": {
