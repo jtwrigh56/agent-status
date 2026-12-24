@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T20:35:33Z",
+  "updated": "2026-12-24T23:28:47Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T20:35:33Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:43:15Z",
-      "state": "idle",
-      "task": "Waiting for DaVinci refill (Dec 31)"
+      "since": "2026-12-24T23:28:47Z",
+      "state": "working",
+      "task": "Refusal live-stream pictures (3, Gemini)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T23:28:47Z",
+      "who": "Pixie",
+      "text": "Pixie started the 3 refusal live-stream pictures"
+    },
     {
       "at": "2026-12-24T20:35:33Z",
       "who": "Frib",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T21:51:26Z",
       "who": "Pixie",
       "text": "Pixie delivered Fiona's cast (3 calls)"
-    },
-    {
-      "at": "2026-12-23T21:50:12Z",
-      "who": "Pixie",
-      "text": "Pixie started Fiona's cast picture"
     }
   ],
   "progress": {
