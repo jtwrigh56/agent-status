@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:30:18Z",
+  "updated": "2026-12-24T23:30:34Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -34,7 +34,11 @@
     }
   },
   "waiting_on_you": [
-    "Pick: refusal live-stream pictures (pier, rooftop, turnout)"
+    "Pick: refusal live-stream pictures (pier, rooftop, turnout)",
+    "DaVinci refill Dec 31: Donnie re-take",
+    "Reference photos for Fiona and Nathan intros",
+    "Playtest notes",
+    "Install AI-subscriptions LaunchAgent"
   ],
   "log": [
     {
