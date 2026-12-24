@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:19:38Z",
+  "updated": "2026-12-24T04:21:45Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T04:18:37Z"
     },
     "pixie": {
-      "since": "2026-12-24T04:13:45Z",
+      "since": "2026-12-24T04:21:45Z",
       "state": "idle",
-      "task": "Jamie + Hailey intros made; waiting on review"
+      "task": "Jamie + Hailey intros approved"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,13 +34,16 @@
     }
   },
   "waiting_on_you": [
-    "Watch Jamie's and Hailey's intros",
-    "alicia_7.jpg: was the change yours?",
-    "The other 3 intro videos",
     "Fiona's refusal branch",
+    "The other 3 intro videos",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:21:45Z",
+      "who": "Pixie",
+      "text": "Human approved Jamie and Hailey intros"
+    },
     {
       "at": "2026-12-24T04:19:38Z",
       "who": null,
@@ -235,11 +238,6 @@
       "at": "2026-12-23T16:34:33Z",
       "who": "Frib",
       "text": "Mission Control: new office view"
-    },
-    {
-      "at": "2026-12-23T16:25:50Z",
-      "who": "Frob",
-      "text": "Frob submitted icon batch 2"
     }
   ],
   "progress": {
