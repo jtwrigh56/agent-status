@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:47:09Z",
+  "updated": "2026-12-24T04:47:32Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -14,8 +14,8 @@
     },
     "frob": {
       "state": "idle",
-      "task": "Real assets r2 submitted",
-      "since": "2026-12-24T04:45:08Z"
+      "task": "Next: smaller download (after Frib's review)",
+      "since": "2026-12-24T04:47:32Z"
     },
     "frib": {
       "state": "working",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:47:32Z",
+      "who": "Frob",
+      "text": "Human: do the smaller download"
+    },
     {
       "at": "2026-12-24T04:47:09Z",
       "who": "Gurb",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T20:15:22Z",
       "who": "Frib",
       "text": "Frib: images_2 APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T20:08:32Z",
-      "who": "Frob",
-      "text": "Frob submitted title layout + splash"
     }
   ],
   "progress": {
