@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:28:33Z",
+  "updated": "2026-12-24T04:29:30Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T04:28:33Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Real assets submitted",
-      "since": "2026-12-24T04:18:37Z"
+      "state": "working",
+      "task": "Real assets round 2 + Jamie/Hailey intros",
+      "since": "2026-12-24T04:29:30Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing real assets (round 1)",
-      "since": "2026-12-24T04:18:37Z"
+      "state": "idle",
+      "task": "Real assets r1: changes requested",
+      "since": "2026-12-24T04:29:30Z"
     },
     "pixie": {
       "since": "2026-12-24T04:23:53Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:29:30Z",
+      "who": "Frib",
+      "text": "Frib: real_assets_1 r1 CHANGES REQUESTED (strangers' call, reduce flashing)"
+    },
     {
       "at": "2026-12-24T04:27:18Z",
       "who": "Girb",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T19:23:33Z",
       "who": "Girb",
       "text": "Girb: life_pass_answers APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T19:22:02Z",
-      "who": "Gurb",
-      "text": "Human answered the 5 life-pass questions"
     }
   ],
   "progress": {
