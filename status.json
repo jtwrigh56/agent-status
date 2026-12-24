@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:38:46Z",
+  "updated": "2026-12-24T03:44:30Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T03:44:30Z",
+      "who": null,
+      "text": "Mission Control: DaVinci spend + AI subscription renewals"
+    },
     {
       "at": "2026-12-24T03:38:46Z",
       "who": "Pixie",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T15:40:17Z",
       "who": "Gurb",
       "text": "Life pass started"
-    },
-    {
-      "at": "2026-12-23T15:37:34Z",
-      "who": "Pixie",
-      "text": "Human picked all 12 feed posts + both haunted images"
     }
   ],
   "progress": {
@@ -370,6 +370,13 @@
       "calls": 45,
       "label": "ElevenLabs sounds",
       "note": "plan credits, no extra charges"
+    },
+    "davinci": {
+      "calls": 0,
+      "label": "DaVinci video",
+      "credits_used": 0,
+      "credit_pool": 2200,
+      "note": "plan credits; one test clip in progress"
     }
   },
   "roadmap": [
@@ -476,5 +483,43 @@
     "kind": "Horror game",
     "started": "2026-11-06",
     "chapters": true
-  }
+  },
+  "subscriptions": [
+    {
+      "name": "Claude (Anthropic)",
+      "plan": "Pro",
+      "next": "2026-12-26",
+      "every_months": 1
+    },
+    {
+      "name": "ElevenLabs",
+      "plan": "Creator",
+      "next": "2027-01-23",
+      "every_months": 1
+    },
+    {
+      "name": "Google Workspace",
+      "plan": "Workspace",
+      "next": "2027-01-01",
+      "every_months": 1
+    },
+    {
+      "name": "Google Cloud (Gemini API)",
+      "plan": "Prepaid",
+      "next": null,
+      "every_months": null
+    },
+    {
+      "name": "ChatGPT (OpenAI)",
+      "plan": "Plus?",
+      "next": "2026-12-12",
+      "every_months": 1
+    },
+    {
+      "name": "DaVinci AI",
+      "plan": "Premium",
+      "next": "2026-12-31",
+      "every_months": 1
+    }
+  ]
 }
