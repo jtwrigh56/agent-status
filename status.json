@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-24T04:45:08Z",
+  "updated": "2026-12-24T04:47:09Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Refusal outline r3 written",
-      "since": "2026-12-24T04:30:39Z"
+      "state": "working",
+      "task": "Writing Fiona's refusal-branch scenes",
+      "since": "2026-12-24T04:47:09Z"
     },
     "girb": {
       "state": "idle",
@@ -34,11 +34,15 @@
     }
   },
   "waiting_on_you": [
-    "3 questions on Fiona's refusal branch",
     "After Dec 31: Donnie re-take, Fiona + Nathan intros (need refs)",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:47:09Z",
+      "who": "Gurb",
+      "text": "Human approved the refusal branch; scripts started"
+    },
     {
       "at": "2026-12-24T04:45:08Z",
       "who": "Frob",
@@ -233,11 +237,6 @@
       "at": "2026-12-23T20:08:32Z",
       "who": "Frob",
       "text": "Frob submitted title layout + splash"
-    },
-    {
-      "at": "2026-12-23T19:57:20Z",
-      "who": "Frib",
-      "text": "Frib: images APPROVED (committed)"
     }
   ],
   "progress": {
