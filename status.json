@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T15:50:57Z",
+  "updated": "2026-12-24T15:57:20Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T15:45:07Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Smaller download submitted",
-      "since": "2026-12-24T15:50:57Z"
+      "state": "working",
+      "task": "Build Fiona's refusal branch",
+      "since": "2026-12-24T15:57:20Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing smaller download",
-      "since": "2026-12-24T15:50:57Z"
+      "state": "idle",
+      "task": "Smaller download approved",
+      "since": "2026-12-24T15:57:20Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T15:57:20Z",
+      "who": "Frib",
+      "text": "Frib: smaller_download APPROVED (committed); 88.6 MB"
+    },
     {
       "at": "2026-12-24T15:50:57Z",
       "who": "Frob",
@@ -232,15 +237,10 @@
       "at": "2026-12-23T21:06:21Z",
       "who": "Frob",
       "text": "Frob submitted life pass A round 2"
-    },
-    {
-      "at": "2026-12-23T20:55:28Z",
-      "who": "Frib",
-      "text": "Frib: life_pass_a r1 CHANGES REQUESTED (call duck, double sound)"
     }
   ],
   "progress": {
-    "computed": "2026-12-24T15:45:07Z",
+    "computed": "2026-12-24T15:57:20Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -254,10 +254,10 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 35,
-        "approved": 35,
-        "first_time": 17,
-        "rounds": 55,
+        "units": 36,
+        "approved": 36,
+        "first_time": 18,
+        "rounds": 56,
         "blocking": 37
       }
     },
@@ -326,8 +326,12 @@
         "playable": true
       }
     ],
-    "approved_units": 56,
+    "approved_units": 57,
     "recent": [
+      {
+        "date": "2026-12-24",
+        "text": "feat: smaller_download approved"
+      },
       {
         "date": "2026-12-24",
         "text": "story: ch07_refusal_scripts approved"
@@ -347,10 +351,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: life_pass_a approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "story: life_pass_repeats approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -461,7 +461,7 @@
         },
         {
           "t": "Smaller download (lossy photos)",
-          "s": "doing"
+          "s": "done"
         },
         {
           "t": "Mac manual checks",
@@ -473,7 +473,7 @@
         },
         {
           "t": "Build Fiona's refusal branch",
-          "s": "next"
+          "s": "doing"
         }
       ]
     }
