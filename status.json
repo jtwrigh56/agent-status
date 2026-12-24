@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:13:45Z",
+  "updated": "2026-12-24T04:18:37Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-23T20:49:07Z"
     },
     "frob": {
-      "state": "working",
-      "task": "Rammiel's portraits + Alicia's intro video",
-      "since": "2026-12-24T03:58:30Z"
+      "state": "idle",
+      "task": "Real assets submitted",
+      "since": "2026-12-24T04:18:37Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Fiona's cast approved",
-      "since": "2026-12-23T22:13:19Z"
+      "state": "working",
+      "task": "Reviewing real assets (round 1)",
+      "since": "2026-12-24T04:18:37Z"
     },
     "pixie": {
       "since": "2026-12-24T04:13:45Z",
@@ -41,6 +41,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:18:37Z",
+      "who": "Frob",
+      "text": "Frob submitted Rammiel portraits + Alicia intro"
+    },
     {
       "at": "2026-12-24T04:13:45Z",
       "who": "Pixie",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T15:59:21Z",
       "who": "DJ",
       "text": "Human took DJ's sound picks"
-    },
-    {
-      "at": "2026-12-23T15:58:50Z",
-      "who": "Frib",
-      "text": "Frib: menus r2 APPROVED (committed 78db228)"
     }
   ],
   "progress": {
