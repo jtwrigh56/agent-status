@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:18:37Z",
+  "updated": "2026-12-24T04:19:38Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -35,12 +35,17 @@
   },
   "waiting_on_you": [
     "Watch Jamie's and Hailey's intros",
+    "alicia_7.jpg: was the change yours?",
     "The other 3 intro videos",
     "Fiona's refusal branch",
-    "Two Mac checks",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:19:38Z",
+      "who": null,
+      "text": "Human: both Mac checks pass"
+    },
     {
       "at": "2026-12-24T04:18:37Z",
       "who": "Frob",
@@ -235,11 +240,6 @@
       "at": "2026-12-23T16:25:50Z",
       "who": "Frob",
       "text": "Frob submitted icon batch 2"
-    },
-    {
-      "at": "2026-12-23T15:59:21Z",
-      "who": "DJ",
-      "text": "Human took DJ's sound picks"
     }
   ],
   "progress": {
@@ -468,7 +468,7 @@
         },
         {
           "t": "Mac manual checks",
-          "s": "waiting"
+          "s": "done"
         },
         {
           "t": "Playtest",
