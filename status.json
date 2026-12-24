@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T16:22:05Z",
+  "updated": "2026-12-24T16:22:56Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "working",
-      "task": "Poll text round 2",
-      "since": "2026-12-24T16:22:05Z"
+      "state": "idle",
+      "task": "Standing by",
+      "since": "2026-12-24T16:22:56Z"
     },
     "girb": {
       "state": "idle",
-      "task": "Poll text r1: changes requested",
-      "since": "2026-12-24T16:22:05Z"
+      "task": "Poll text approved",
+      "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
       "state": "idle",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T16:22:56Z",
+      "who": "Girb",
+      "text": "Girb: refusal poll text APPROVED (committed)"
+    },
     {
       "at": "2026-12-24T16:20:46Z",
       "who": "Frob",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T21:29:24Z",
       "who": "Frob",
       "text": "Frob submitted life pass part B"
-    },
-    {
-      "at": "2026-12-23T21:13:10Z",
-      "who": "Frib",
-      "text": "Frib: life_pass_a r2 APPROVED (committed)"
     }
   ],
   "progress": {
