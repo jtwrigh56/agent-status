@@ -497,7 +497,11 @@
     <div class="panel">
       <h2>AI spend · this mission</h2>
       <div id="spend"></div>
-      <div class="fine">Paid image and sound generation only. Agents spend existing credit and stop at the first quota error.</div>
+      <div class="fine">Paid image, sound and video generation only. Agents spend existing credit and stop at the first quota error.</div>
+    </div>
+    <div class="panel wide">
+      <h2>AI subscriptions · next renewal</h2>
+      <ul id="subs"><li class="empty">No subscriptions listed.</li></ul>
     </div>
     <div class="panel wide past" id="pastPanel" hidden>
       <h2>Past missions</h2>
@@ -785,6 +789,7 @@ function render() {
   officeSync();
   renderProgress();
   renderMission();
+  renderSubs();
 }
 
 async function load() {
@@ -1019,6 +1024,11 @@ function renderProgress() {
   }).join("");
   const sp = data.spend || {};
   document.getElementById("spend").innerHTML = Object.values(sp).map(x => {
+    if (x.credits_used != null) {
+      const pool = x.credit_pool || 0, used = x.credits_used;
+      return `<div class="spend"><div class="top"><b>${esc(x.label || "")}</b><span class="big">${esc(Math.round(used).toLocaleString())} cr</span></div>` +
+        (pool ? `<div class="meter"><i style="width:${Math.min(100, 100 * used / pool).toFixed(1)}%"></i></div><div class="fine">${x.calls} clips · ${Math.round(pool - used).toLocaleString()} of ${pool.toLocaleString()} credits left · ${esc(x.note || "")}</div>` : `<div class="fine">${esc(x.note || "")}</div>`) + `</div>`;
+    }
     const money = x.usd != null ? `$${x.usd.toFixed(2)}` : `${x.calls} calls`;
     const meter = x.credit ? `<div class="meter"><i style="width:${Math.min(100, 100 * x.usd / x.credit).toFixed(1)}%"></i></div><div class="fine">${x.calls} calls · $${(x.credit - x.usd).toFixed(2)} of $${x.credit.toFixed(2)} credit left · ${esc(x.note || "")}</div>` : `<div class="fine">${esc(x.note || "")}</div>`;
     return `<div class="spend"><div class="top"><b>${esc(x.label || "")}</b><span class="big">${esc(money)}</span></div>${meter}</div>`;
@@ -1037,6 +1047,26 @@ function renderMission() {
   const past = data.past_missions || [];
   document.getElementById("pastPanel").hidden = !past.length;
   document.getElementById("past").innerHTML = past.map(x => `<li><span><b>${esc(x.name)}</b> ${x.kind ? "· " + esc(x.kind) : ""}</span><span>${esc(x.started || "")} → ${esc(x.ended || "")} · ${esc(x.approved_units ?? 0)} units approved · ${esc(x.blocking ?? 0)} blockers caught${x.usd != null ? " · $" + Number(x.usd).toFixed(2) + " generation" : ""}</span></li>`).join("");
+}
+
+function renderSubs() {
+  const subs = data.subscriptions || [];
+  const el = document.getElementById("subs");
+  if (!subs.length) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const rows = subs.map(x => {
+    let d = x.next ? new Date(x.next + "T12:00:00") : null;
+    if (d && x.every_months) { while (d < today) d.setMonth(d.getMonth() + x.every_months); }
+    const days = d ? Math.round((d - today) / 864e5) : null;
+    return { x, d, days };
+  }).sort((a, b) => (a.d ? a.d.getTime() : Infinity) - (b.d ? b.d.getTime() : Infinity));
+  el.innerHTML = rows.map(({ x, d, days }) => {
+    const raw = String(x.plan || "");
+    const plan = raw.endsWith("?") ? raw.slice(0, -1) + " (unconfirmed)" : raw;
+    const when = d ? `${d.toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${days === 0 ? "today" : days === 1 ? "tomorrow" : "in " + days + " days"}` : "prepaid, no renewal";
+    const soon = days != null && days <= 3;
+    return `<li><span><b>${esc(x.name)}</b> <span style="color:var(--dim)">${esc(plan)}</span></span><span class="when" style="margin-left:auto;color:${soon ? "var(--paused)" : "var(--dim)"}">${esc(when)}</span></li>`;
+  }).join("");
 }
 
 load();
