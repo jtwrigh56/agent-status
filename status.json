@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T04:24:59Z",
+  "updated": "2026-12-24T04:27:18Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
-      "state": "idle",
-      "task": "Refusal outline written",
-      "since": "2026-12-24T04:24:59Z"
+      "state": "working",
+      "task": "Refusal outline round 2",
+      "since": "2026-12-24T04:27:18Z"
     },
     "girb": {
-      "state": "working",
-      "task": "Reviewing Fiona's refusal outline",
-      "since": "2026-12-24T04:24:59Z"
+      "state": "idle",
+      "task": "Refusal outline r1: changes requested",
+      "since": "2026-12-24T04:27:18Z"
     },
     "frob": {
       "state": "idle",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:27:18Z",
+      "who": "Girb",
+      "text": "Girb: refusal outline r1 CHANGES REQUESTED (timing, rules)"
+    },
     {
       "at": "2026-12-24T04:23:53Z",
       "who": "Pixie",
@@ -232,11 +237,6 @@
       "at": "2026-12-23T19:22:02Z",
       "who": "Gurb",
       "text": "Human answered the 5 life-pass questions"
-    },
-    {
-      "at": "2026-12-23T16:45:20Z",
-      "who": "Frob",
-      "text": "Frob submitted icon batch 2 round 2"
     }
   ],
   "progress": {
