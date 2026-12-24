@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:51:15Z",
+  "updated": "2026-12-24T23:53:28Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -23,9 +23,9 @@
       "since": "2026-12-24T20:35:33Z"
     },
     "pixie": {
-      "since": "2026-12-24T23:30:18Z",
-      "state": "idle",
-      "task": "Live-stream pictures ready for picks"
+      "since": "2026-12-24T23:53:28Z",
+      "state": "working",
+      "task": "Pier picture v2 (night)"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -40,6 +40,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T23:53:28Z",
+      "who": "Pixie",
+      "text": "Pixie making a night version of the pier picture"
+    },
     {
       "at": "2026-12-24T23:30:18Z",
       "who": "Pixie",
@@ -234,11 +239,6 @@
       "at": "2026-12-23T21:59:09Z",
       "who": "Frob",
       "text": "Human picked Fiona's cast v1"
-    },
-    {
-      "at": "2026-12-23T21:53:10Z",
-      "who": "Frib",
-      "text": "Frib: life_pass_b r2 APPROVED — life pass complete"
     }
   ],
   "progress": {
