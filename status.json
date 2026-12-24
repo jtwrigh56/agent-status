@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:47:32Z",
+  "updated": "2026-12-24T04:53:53Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T04:31:11Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Next: smaller download (after Frib's review)",
-      "since": "2026-12-24T04:47:32Z"
+      "state": "working",
+      "task": "Smaller download (lossy photos)",
+      "since": "2026-12-24T04:53:53Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing real assets (round 2)",
-      "since": "2026-12-24T04:45:08Z"
+      "state": "idle",
+      "task": "Real assets approved",
+      "since": "2026-12-24T04:53:53Z"
     },
     "pixie": {
       "since": "2026-12-24T04:43:15Z",
@@ -38,6 +38,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-24T04:53:53Z",
+      "who": "Frib",
+      "text": "Frib: real_assets_1 r2 APPROVED (committed)"
+    },
     {
       "at": "2026-12-24T04:47:32Z",
       "who": "Frob",
@@ -232,15 +237,10 @@
       "at": "2026-12-23T20:31:20Z",
       "who": null,
       "text": "Mission Control: readability fixes"
-    },
-    {
-      "at": "2026-12-23T20:15:22Z",
-      "who": "Frib",
-      "text": "Frib: images_2 APPROVED (committed)"
     }
   ],
   "progress": {
-    "computed": "2026-12-24T04:31:11Z",
+    "computed": "2026-12-24T04:53:53Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -255,9 +255,9 @@
         "maker": "Frob",
         "reviewer": "Frib",
         "units": 35,
-        "approved": 34,
+        "approved": 35,
         "first_time": 17,
-        "rounds": 54,
+        "rounds": 55,
         "blocking": 37
       }
     },
@@ -326,8 +326,12 @@
         "playable": true
       }
     ],
-    "approved_units": 54,
+    "approved_units": 55,
     "recent": [
+      {
+        "date": "2026-12-23",
+        "text": "feat: real_assets_1 approved"
+      },
       {
         "date": "2026-12-23",
         "text": "feat: fiona_cast approved"
@@ -347,10 +351,6 @@
       {
         "date": "2026-12-23",
         "text": "feat: images_2 approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: images approved"
       }
     ],
     "first_date": "2026-11-06"
@@ -423,7 +423,7 @@
         },
         {
           "t": "Rammiel portraits",
-          "s": "doing"
+          "s": "done"
         },
         {
           "t": "Six intro videos",
@@ -461,7 +461,7 @@
         },
         {
           "t": "Smaller download (lossy photos)",
-          "s": "next"
+          "s": "doing"
         },
         {
           "t": "Mac manual checks",
