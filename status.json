@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T00:43:46Z",
+  "updated": "2026-12-25T00:50:39Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -14,13 +14,13 @@
     },
     "frob": {
       "state": "idle",
-      "task": "refusal_live_images r2 handed to Frib",
-      "since": "2026-12-25T00:43:46Z"
+      "task": "Standing by",
+      "since": "2026-12-25T00:50:39Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing refusal_live_images r2",
-      "since": "2026-12-25T00:43:46Z"
+      "state": "idle",
+      "task": "refusal_live_images approved",
+      "since": "2026-12-25T00:50:39Z"
     },
     "pixie": {
       "since": "2026-12-25T00:02:29Z",
@@ -39,6 +39,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-25T00:50:39Z",
+      "who": "Frob",
+      "text": "refusal_live_images approved and committed (838df4d)"
+    },
     {
       "at": "2026-12-25T00:43:46Z",
       "who": "Frib",
@@ -233,15 +238,10 @@
       "at": "2026-12-24T03:49:45Z",
       "who": null,
       "text": "Mission Control: Usage and Billing pages"
-    },
-    {
-      "at": "2026-12-24T03:49:02Z",
-      "who": "Pixie",
-      "text": "Pixie made Alicia's intro v1 (484 credits)"
     }
   ],
   "progress": {
-    "computed": "2026-12-24T20:35:33Z",
+    "computed": "2026-12-25T00:50:39Z",
     "stats": {
       "story": {
         "maker": "Gurb",
@@ -255,11 +255,11 @@
       "code": {
         "maker": "Frob",
         "reviewer": "Frib",
-        "units": 38,
-        "approved": 38,
+        "units": 39,
+        "approved": 39,
         "first_time": 20,
-        "rounds": 58,
-        "blocking": 37
+        "rounds": 60,
+        "blocking": 38
       }
     },
     "chapters": [
@@ -327,8 +327,12 @@
         "playable": true
       }
     ],
-    "approved_units": 60,
+    "approved_units": 61,
     "recent": [
+      {
+        "date": "2026-12-24",
+        "text": "feat: refusal_live_images approved"
+      },
       {
         "date": "2026-12-24",
         "text": "feat: refusal_poll_text approved"
@@ -348,10 +352,6 @@
       {
         "date": "2026-12-24",
         "text": "story: ch07_refusal_scripts approved"
-      },
-      {
-        "date": "2026-12-23",
-        "text": "feat: real_assets_1 approved"
       }
     ],
     "first_date": "2026-11-06"
