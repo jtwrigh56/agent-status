@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:54:09Z",
+  "updated": "2026-12-25T00:02:29Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,9 +13,9 @@
       "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "Standing by",
-      "since": "2026-12-24T20:35:33Z"
+      "state": "working",
+      "task": "refusal_live_images: integrate 3 live-stream pictures",
+      "since": "2026-12-25T00:02:29Z"
     },
     "frib": {
       "state": "idle",
@@ -23,9 +23,9 @@
       "since": "2026-12-24T20:35:33Z"
     },
     "pixie": {
-      "since": "2026-12-24T23:54:09Z",
+      "since": "2026-12-25T00:02:29Z",
       "state": "idle",
-      "task": "Pier v2 ready for pick"
+      "task": "Standing by"
     },
     "dj": {
       "since": "2026-12-23T15:59:21Z",
@@ -34,12 +34,16 @@
     }
   },
   "waiting_on_you": [
-    "Pick: refusal live-stream pictures (pier, rooftop, turnout)",
     "DaVinci refill Dec 31: Donnie re-take",
     "Reference photos for Fiona and Nathan intros",
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-25T00:02:29Z",
+      "who": "Frob",
+      "text": "Human picked pier v1, rooftop v1, turnout v1; Frob integrating"
+    },
     {
       "at": "2026-12-24T23:54:09Z",
       "who": "Pixie",
@@ -234,11 +238,6 @@
       "at": "2026-12-23T22:13:19Z",
       "who": "Frib",
       "text": "Frib: fiona_cast APPROVED (committed)"
-    },
-    {
-      "at": "2026-12-23T22:06:36Z",
-      "who": "Frob",
-      "text": "Frob submitted Fiona's cast avatar"
     }
   ],
   "progress": {
