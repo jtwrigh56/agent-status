@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T00:16:46Z",
+  "updated": "2026-12-25T00:36:59Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
-      "state": "idle",
-      "task": "refusal_live_images handed to Frib",
-      "since": "2026-12-25T00:16:46Z"
+      "state": "working",
+      "task": "refusal_live_images r2: fix static-var leak",
+      "since": "2026-12-25T00:36:59Z"
     },
     "frib": {
-      "state": "working",
-      "task": "Reviewing refusal_live_images r1",
-      "since": "2026-12-25T00:16:46Z"
+      "state": "idle",
+      "task": "refusal_live_images r1: 1 blocking",
+      "since": "2026-12-25T00:36:59Z"
     },
     "pixie": {
       "since": "2026-12-25T00:02:29Z",
@@ -39,6 +39,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-25T00:36:59Z",
+      "who": "Frob",
+      "text": "Frib r1: CHANGES REQUESTED (leak from static var); Frob fixing"
+    },
     {
       "at": "2026-12-25T00:16:46Z",
       "who": "Frib",
@@ -233,11 +238,6 @@
       "at": "2026-12-24T03:44:30Z",
       "who": null,
       "text": "Mission Control: DaVinci spend + AI subscription renewals"
-    },
-    {
-      "at": "2026-12-24T03:38:46Z",
-      "who": "Pixie",
-      "text": "Pixie now handles video (DaVinci AI)"
     }
   ],
   "progress": {
