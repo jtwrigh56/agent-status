@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T00:36:59Z",
+  "updated": "2026-12-25T00:43:46Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
-      "state": "working",
-      "task": "refusal_live_images r2: fix static-var leak",
-      "since": "2026-12-25T00:36:59Z"
+      "state": "idle",
+      "task": "refusal_live_images r2 handed to Frib",
+      "since": "2026-12-25T00:43:46Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "refusal_live_images r1: 1 blocking",
-      "since": "2026-12-25T00:36:59Z"
+      "state": "working",
+      "task": "Reviewing refusal_live_images r2",
+      "since": "2026-12-25T00:43:46Z"
     },
     "pixie": {
       "since": "2026-12-25T00:02:29Z",
@@ -39,6 +39,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-25T00:43:46Z",
+      "who": "Frib",
+      "text": "Frob fixed the leak; Frib reviewing r2"
+    },
     {
       "at": "2026-12-25T00:36:59Z",
       "who": "Frob",
@@ -233,11 +238,6 @@
       "at": "2026-12-24T03:49:02Z",
       "who": "Pixie",
       "text": "Pixie made Alicia's intro v1 (484 credits)"
-    },
-    {
-      "at": "2026-12-24T03:44:30Z",
-      "who": null,
-      "text": "Mission Control: DaVinci spend + AI subscription renewals"
     }
   ],
   "progress": {
