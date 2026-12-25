@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T00:02:29Z",
+  "updated": "2026-12-25T00:16:46Z",
   "coordinator": "online",
   "agents": {
     "gurb": {
@@ -13,14 +13,14 @@
       "since": "2026-12-24T16:22:56Z"
     },
     "frob": {
-      "state": "working",
-      "task": "refusal_live_images: integrate 3 live-stream pictures",
-      "since": "2026-12-25T00:02:29Z"
+      "state": "idle",
+      "task": "refusal_live_images handed to Frib",
+      "since": "2026-12-25T00:16:46Z"
     },
     "frib": {
-      "state": "idle",
-      "task": "Poll text approved",
-      "since": "2026-12-24T20:35:33Z"
+      "state": "working",
+      "task": "Reviewing refusal_live_images r1",
+      "since": "2026-12-25T00:16:46Z"
     },
     "pixie": {
       "since": "2026-12-25T00:02:29Z",
@@ -39,6 +39,11 @@
     "Playtest notes"
   ],
   "log": [
+    {
+      "at": "2026-12-25T00:16:46Z",
+      "who": "Frib",
+      "text": "Frob finished refusal_live_images; Frib reviewing"
+    },
     {
       "at": "2026-12-25T00:02:29Z",
       "who": "Frob",
@@ -233,11 +238,6 @@
       "at": "2026-12-24T03:38:46Z",
       "who": "Pixie",
       "text": "Pixie now handles video (DaVinci AI)"
-    },
-    {
-      "at": "2026-12-23T22:13:19Z",
-      "who": "Frib",
-      "text": "Frib: fiona_cast APPROVED (committed)"
     }
   ],
   "progress": {
